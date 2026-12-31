@@ -12,5 +12,6 @@
    "file": "packages/com.yu.desktoppet-1.0.json",
    "sha256": "65b81e85b09c8240e815ce0ae6d5ab732c0608ab0bb654eec64600ffe3353e7c"
   }
- ]
+ ],
+ "icon": "icon.png"
 }

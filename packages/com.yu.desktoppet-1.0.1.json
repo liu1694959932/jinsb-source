@@ -1,0 +1,47 @@
+{
+ "id": "com.yu.desktoppet",
+ "name": "桌面小宠物",
+ "version": "1.0.1",
+ "author": "常熟阿诺",
+ "description": "一只小宠物在桌面底部来回散步，不挡触摸。",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "default": "🐱",
+   "key": "pet",
+   "kind": "choice",
+   "options": [
+    "🐱",
+    "🐶",
+    "🐰",
+    "🐼",
+    "🦊",
+    "🐷"
+   ],
+   "title": "宠物"
+  },
+  {
+   "default": 44,
+   "key": "size",
+   "kind": "slider",
+   "max": 72,
+   "min": 28,
+   "step": 2,
+   "title": "大小"
+  },
+  {
+   "default": 40,
+   "key": "speed",
+   "kind": "slider",
+   "max": 100,
+   "min": 10,
+   "step": 5,
+   "title": "速度"
+  },
+  {
+   "kind": "note",
+   "title": "宠物在 Dock 上方散步，不拦截触摸。关掉开关它就回家。"
+  }
+ ],
+ "script": "// DesktopPet - a little pet strolls along the bottom of the home screen, above the dock.\n// It never intercepts touches. Switching the tweak off hides it.\nconst W = device.width, H = device.height;\nlet size = Number(pref(\"size\")) || 44;\nlet x = W / 2, dir = 1, t = 0, running = true;\n\nconst scenes = cls(\"UIApplication\").sharedApplication().connectedScenes().allObjects();\nconst scene = scenes && scenes.length ? scenes[0] : null;\nlog(\"DesktopPet scene\", scene ? \"found\" : \"none\");\nconst win = scene ? cls(\"UIWindow\").alloc().initWithWindowScene_(scene)\n                  : cls(\"UIWindow\").alloc().initWithFrame_([0, 0, W, H]);\nwin.setFrame_([0, 0, W, H]);\nwin.setWindowLevel_(2000);\nwin.setBackgroundColor_(cls(\"UIColor\").clearColor());\nwin.setUserInteractionEnabled_(false);\n\nconst label = cls(\"UILabel\").alloc().initWithFrame_([x, H - 190, size + 16, size + 16]);\nlabel.setText_(String(pref(\"pet\") || \"🐱\"));\nlabel.setFont_(cls(\"UIFont\").systemFontOfSize_(size));\nlabel.setTextAlignment_(1);\nwin.addSubview_(label);\nwin.setHidden_(false);\nwhenGone(win, \"setHidden:\", 1);\nlog(\"DesktopPet started on\", device.model);\n\nfunction applyPrefs() {\n  size = Number(pref(\"size\")) || 44;\n  label.setText_(String(pref(\"pet\") || \"🐱\"));\n  label.setFont_(cls(\"UIFont\").systemFontOfSize_(size));\n}\nonPrefs(applyPrefs);\n\nconst stop = every(0.05, () => {\n  if (!running) return;\n  const speed = (Number(pref(\"speed\")) || 40) * 0.05;\n  t += 0.05;\n  x += dir * speed;\n  const maxX = W - size - 24;\n  if (x > maxX) { x = maxX; dir = -1; }\n  if (x < 8) { x = 8; dir = 1; }\n  const hop = Math.abs(Math.sin(t * 6)) * 8;\n  label.setFrame_([x, H - 190 - hop, size + 16, size + 16]);\n  label.setTransform_([dir, 0, 0, 1, 0, 0]);\n});\n\nonSwitch(on => {\n  running = on;\n  win.setHidden_(!on);\n  log(\"DesktopPet\", on ? \"out for a walk\" : \"went home\");\n});\n"
+}

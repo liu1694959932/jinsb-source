@@ -5,12 +5,12 @@
   {
    "id": "com.yu.desktoppet",
    "name": "桌面小宠物",
-   "version": "1.1",
+   "version": "1.2",
    "author": "常熟阿诺",
-   "description": "奶龙在主屏幕底部来回散步，只在主屏幕显示，不挡触摸。",
+   "description": "奶龙在主屏幕散步：会走、坐、跳、睡觉，只在主屏幕显示，切换 App 淡入淡出。",
    "section": "Home Screen",
-   "file": "packages/com.yu.desktoppet-1.1.json",
-   "sha256": "e9356cc5b998bda874d6ee2d95fca4d0d9be99207ef61c9e985e52d48ce5b0be"
+   "file": "packages/com.yu.desktoppet-1.2.json",
+   "sha256": "9fcd8539875a0646c785bfb43baaa44fdae4801d58c6b101f5b7923d0ce104ee"
   }
  ],
  "icon": "icon.png"

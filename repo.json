@@ -5,12 +5,12 @@
   {
    "id": "com.yu.desktoppet",
    "name": "桌面小宠物",
-   "version": "1.0",
+   "version": "1.0.1",
    "author": "常熟阿诺",
    "description": "一只小宠物在桌面底部来回散步，不挡触摸。",
    "section": "Home Screen",
-   "file": "packages/com.yu.desktoppet-1.0.json",
-   "sha256": "65b81e85b09c8240e815ce0ae6d5ab732c0608ab0bb654eec64600ffe3353e7c"
+   "file": "packages/com.yu.desktoppet-1.0.1.json",
+   "sha256": "8d70fd15d036833dfba0c3f027a73586eeac054ff5924c31f432b875f595ef3d"
   }
  ],
  "icon": "icon.png"

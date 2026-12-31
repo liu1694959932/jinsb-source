@@ -15,13 +15,13 @@
   {
    "id": "com.yu.memberquery",
    "name": "会员查询自动回复",
-   "version": "0.1",
+   "version": "0.1.1",
    "author": "常熟阿诺",
    "description": "指定聊天里发手机号，自动回复黑金/会籍卡/私教卡/签到/合同并同步人脸。移植自 ReproPerf。",
    "section": "Apps",
    "app": "com.tencent.xin",
-   "file": "packages/com.yu.memberquery-0.1.json",
-   "sha256": "53c22e63c72d85320c4723ac0dae220d664d3f4a77392e4dcc5a8d4db79bebfa"
+   "file": "packages/com.yu.memberquery-0.1.1.json",
+   "sha256": "e5bcf4edbd267d6f97ce76c09bf3843657248047913462af8a516479144b15e6"
   }
  ],
  "icon": "icon.png"

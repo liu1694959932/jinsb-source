@@ -297,12 +297,12 @@
   {
    "id": "com.johndie.faceskip",
    "name": "Face ID 自动解锁 FaceSkip（汉化版）",
-   "version": "1.0.1.2",
+   "version": "1.0.1.3",
    "author": "Jond_ie; slower-than-stock range by port",
-   "description": "Face ID 解锁后不用上滑，直接进主屏幕。可设解锁延迟，等交互式壁纸动画播完再进。原作者 Jond_ie，简体汉化：常熟阿诺。",
+   "description": "Face ID 解锁后不用上滑，直接进主屏幕。可设解锁延迟；解锁动画速度调节可关，关掉后只自动解锁、动画交给其他插件（如 Duo 展开）。原作者 Jond_ie，简体汉化：常熟阿诺。",
    "section": "锁屏",
-   "file": "packages/com.johndie.faceskip-1.0.1.2.json",
-   "sha256": "abbe1bf2a6fead4c490f76c64d42b18cefcde970ce8fa7b36c178dded0e1aece"
+   "file": "packages/com.johndie.faceskip-1.0.1.3.json",
+   "sha256": "c23acb8adcfee871b3484e4d40f33847ee185c41777f7eaedcef258fe95e60e7"
   },
   {
    "id": "com.myname.duounfold",

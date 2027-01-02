@@ -287,12 +287,12 @@
   {
    "id": "com.johndie.taptolock",
    "name": "双击空白锁屏 Tap to Lock（汉化版）",
-   "version": "1.0.0.1",
+   "version": "1.0.0.2",
    "author": "Jond_ie",
    "description": "双击主屏幕空白处锁定手机。原作者 Jond_ie，简体汉化：常熟阿诺。",
    "section": "主屏幕",
-   "file": "packages/com.johndie.taptolock-1.0.0.1.json",
-   "sha256": "5cd0bfe80613db3b018d57a91b2defa728cf3f0f4d746099e6d77859372c3b45"
+   "file": "packages/com.johndie.taptolock-1.0.0.2.json",
+   "sha256": "9097f47eefb35fc202d614221dfd776cb58b958000513f21e6e3c991fc732f3e"
   },
   {
    "id": "com.johndie.faceskip",
@@ -307,12 +307,12 @@
   {
    "id": "com.myname.duounfold",
    "name": "Duo 展开效果（去系统动画+锁屏动画+波浪可调版）",
-   "version": "1.0.0-zh12",
+   "version": "1.0.0-zh13",
    "author": "baban-bomzh · 007over汉化 · 常熟阿诺改",
    "description": "解锁时播放类似 iPhone Duo 的展开动画并去掉系统原生解锁动画；锁屏时播放反向收缩动画；图标按位置逐个错开形成波浪。原作者 baban-bomzh，007over 汉化，常熟阿诺改版。",
    "section": "界面",
-   "file": "packages/com.myname.duounfold-1.0.0-zh12.json",
-   "sha256": "454a09d368d2132776c9588fdbc4b5b43ce534e23f4820e6cf7f286114bc84ec"
+   "file": "packages/com.myname.duounfold-1.0.0-zh13.json",
+   "sha256": "7e13968212d6d88e0ca10eec6b092a77a513172a4d6aca81d28a7449f59869ef"
   }
  ],
  "icon": "icon.png"

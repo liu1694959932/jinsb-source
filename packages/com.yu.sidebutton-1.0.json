@@ -1,0 +1,106 @@
+{
+ "id": "com.yu.sidebutton",
+ "name": "侧边功能按钮",
+ "version": "1.0",
+ "author": "常熟阿诺",
+ "description": "屏幕侧边一个悬浮按钮：单击、双击分别静默运行两个不同的快捷指令，不打开「快捷指令」App、不跳转。上下拖动可换位置。",
+ "section": "系统",
+ "prefs": [
+  {
+   "default": "快捷指令",
+   "key": "single",
+   "kind": "choice",
+   "options": [
+    "快捷指令",
+    "无动作"
+   ],
+   "title": "单击"
+  },
+  {
+   "default": "",
+   "key": "singleTarget",
+   "kind": "text",
+   "shortcutsFor": "single",
+   "title": "单击运行的快捷指令"
+  },
+  {
+   "default": "快捷指令",
+   "key": "double",
+   "kind": "choice",
+   "options": [
+    "快捷指令",
+    "无动作"
+   ],
+   "title": "双击"
+  },
+  {
+   "default": "",
+   "key": "doubleTarget",
+   "kind": "text",
+   "shortcutsFor": "double",
+   "title": "双击运行的快捷指令"
+  },
+  {
+   "kind": "note",
+   "title": "字段旁有列表按钮就从列表里选快捷指令；没有就填名称，要和「快捷指令」App 里看到的完全一致。运行是静默的：不跳 App，按钮闪一下绿光加震动就是已触发；闪红光是没填或运行失败，看 jinsb 日志页。上下拖动按钮可换位置，位置会记住。"
+  },
+  {
+   "default": "右侧",
+   "key": "side",
+   "kind": "choice",
+   "options": [
+    "右侧",
+    "左侧"
+   ],
+   "title": "按钮在哪一侧"
+  },
+  {
+   "default": 52,
+   "key": "size",
+   "kind": "slider",
+   "max": 72,
+   "min": 40,
+   "step": 2,
+   "title": "按钮大小"
+  },
+  {
+   "default": 90,
+   "key": "opacity",
+   "kind": "slider",
+   "max": 100,
+   "min": 30,
+   "step": 5,
+   "title": "不透明度（%）"
+  },
+  {
+   "default": 0.3,
+   "key": "wait",
+   "kind": "slider",
+   "max": 0.6,
+   "min": 0.2,
+   "step": 0.05,
+   "title": "等待第二次点击（秒）"
+  },
+  {
+   "kind": "note",
+   "title": "单击后会等这么久看有没有第二下，所以单击有这么一点延迟。双击设为「无动作」时不等待，单击立即运行。"
+  },
+  {
+   "default": true,
+   "key": "haptics",
+   "kind": "switch",
+   "title": "震动反馈"
+  },
+  {
+   "default": true,
+   "key": "hideInLandscape",
+   "kind": "switch",
+   "title": "横屏时隐藏"
+  },
+  {
+   "kind": "note",
+   "title": "和 PullOver Pro 的把手在同一侧时会重叠：把这个按钮拖到别的高度，或换到另一侧。锁屏时按钮自动隐藏。"
+  }
+ ],
+ "script": "// SideButton v1.0 - 侧边功能按钮：单击 / 双击分别静默运行不同快捷指令\n// 静默运行走 iOS 后台运行接口（WFWorkflowRunnerClient，presentationMode 1，\n// 与操作按钮触发快捷指令同一条路），不打开「快捷指令」App、不跳转。\n// 悬浮窗与手势写法参照 iOS 27 上已验证的 PullOver Pro：\n// SBFTouchPassThroughWindow 只让按钮本身吃触摸，其余位置穿透；\n// 脚本不能建类，手势 target 借 SpringBoard 已有的 SBCaptureHardwareButton，\n// 用 recognizer 的名字区分自己的手势，iOS 自己的相机控制键手势原样放行。\nconst VERSION = \"1.0\";\nconst TARGET = \"SBCaptureHardwareButton\";\nconst ACTION = \"_captureButtonGestureRecognizerAction:\";\nconst TAP = \"yu.sidebtn.tap\", PAN = \"yu.sidebtn.pan\";\n\nconst make = name => cls(name).alloc();\nconst clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);\nconst rgba = (r, g, b, a) =>\n  cls(\"UIColor\").call(\"colorWithRed:green:blue:alpha:\", r, g, b, a);\n\nlet ui = null;                 // { window, button, icon, haptic, target }\nlet state = null;              // NSUserDefaults suite：按钮纵向位置\nlet W = 0, H = 0, centerY = 0;\nlet on = true, landscape = false, hidden = true;\nlet waiting = 0;               // 等双击的代次，0 = 没在等\nlet dragFrom = null, suppressTapUntil = 0;\nlet runs = {};                 // 每个快捷指令最近一次运行，防重复触发\n\nconst side = () => (pref(\"side\") === \"左侧\" ? \"left\" : \"right\");\nconst btnSize = () => clamp(Number(pref(\"size\")) || 52, 40, 72);\nconst waitSecs = () => clamp(Number(pref(\"wait\")) || 0.3, 0.2, 0.6);\nconst locked = () => {\n  const m = cls(\"SBLockScreenManager\");\n  return !!(m && m.sharedInstance().isUILocked());\n};\n\n// ---- 静默运行快捷指令 ----\nfunction runShortcut(key, label) {\n  if (pref(key) !== \"快捷指令\") { log(\"SideButton\", label, \"无动作\"); return; }\n  const name = String(pref(key + \"Target\") || \"\").trim();\n  const id = String(pref(key + \"TargetID\") || \"\").trim();\n  if (!name && !id) {\n    flash(false);\n    log(\"SideButton\", label, \"还没填快捷指令，去插件设置里选一个\");\n    return;\n  }\n  try {\n    const which = id || name;\n    if (runs[which] && runs[which].isRunning()) {\n      log(\"SideButton\", label, \"上一次还没跑完，跳过\");\n      return;\n    }\n    const request = make(\"WFWorkflowRunRequest\")\n      .call(\"initWithInput:presentationMode:\", null, 1);\n    request.setRunSource_(\"action-button\");\n    const queue = cls(\"NSOperationQueue\").mainQueue().underlyingQueue();\n    const descriptor = id\n      ? make(\"WFWorkflowDatabaseRunDescriptor\").call(\"initWithIdentifier:\", id)\n      : make(\"WFWorkflowDatabaseRunDescriptor\").call(\"initWithName:\", name);\n    runs[which] = make(\"WFWorkflowRunnerClient\").call(\n      \"initWithDescriptor:runRequest:delegateQueue:\", descriptor, request, queue);\n    runs[which].start();\n    flash(true);\n    log(\"SideButton\", label, \"已静默运行\", name || id);\n  } catch (e) {\n    flash(false);\n    log(\"SideButton\", label, \"运行失败\", String(e));\n  }\n}\n\n// ---- 单击 / 双击判定 ----\nfunction tapped() {\n  if (Date.now() < suppressTapUntil) return;\n  if (pref(\"double\") !== \"快捷指令\") { runShortcut(\"single\", \"单击\"); return; }\n  if (waiting) {                       // 等待期内第二下：双击\n    waiting = 0;\n    runShortcut(\"double\", \"双击\");\n    return;\n  }\n  const mine = ++waitingSeq;\n  waiting = mine;\n  after(waitSecs(), () => {\n    if (waiting === mine) { waiting = 0; runShortcut(\"single\", \"单击\"); }\n  });\n}\nlet waitingSeq = 0;\n\n// ---- 外观 ----\nfunction restColor() { return rgba(0.08, 0.08, 0.1, 0.62); }\nfunction flash(ok) {\n  if (!ui) return;\n  if (pref(\"haptics\") !== false) { try { ui.haptic.impactOccurred(); } catch (e) {} }\n  ui.button.setBackgroundColor_(ok ? rgba(0.1, 0.65, 0.25, 0.85)\n                                   : rgba(0.85, 0.2, 0.15, 0.85));\n  after(0.35, () => { if (ui) ui.button.setBackgroundColor_(restColor()); });\n}\nfunction layout() {\n  if (!ui) return;\n  const s = btnSize(), l = side() === \"left\";\n  centerY = clamp(centerY || H * 0.6, 90, H - 90);\n  ui.button.call(\"setFrame:\", [l ? -16 : W - s, centerY - s / 2, s + 16, s]);\n  ui.button.layer().call(\"setCornerRadius:\", s / 2);\n  const icon = Math.round(s * 0.46);\n  ui.icon.call(\"setFrame:\",\n    [(l ? 16 : 0) + (s - icon) / 2, (s - icon) / 2, icon, icon]);\n  ui.button.setAlpha_(clamp((Number(pref(\"opacity\")) || 90) / 100, 0.3, 1));\n}\nfunction updateVisibility(isLocked) {\n  if (!ui) return;\n  const hide = !on || isLocked ||\n    (landscape && pref(\"hideInLandscape\") !== false);\n  if (hidden !== hide) { hidden = hide; ui.window.setHidden_(hide); }\n}\n\n// ---- 构建 ----\nfunction gesture(kind, name, view) {\n  const g = make(kind).call(\"initWithTarget:action:\", ui.target, ACTION);\n  g.setName_(name);\n  view.addGestureRecognizer_(g);\n  return g;\n}\nfunction build() {\n  if (ui) return;\n  const app = cls(\"UIApplication\").sharedApplication();\n  const scene = app.windowSceneManager().embeddedDisplayWindowScene();\n  if (!scene) return log(\"SideButton no window scene\");\n  const bounds = scene.screen().bounds();\n  W = Math.min(bounds[2], bounds[3]);\n  H = Math.max(bounds[2], bounds[3]);\n  state = make(\"NSUserDefaults\").call(\"initWithSuiteName:\", \"com.yu.sidebutton\");\n  centerY = Number(state.call(\"objectForKey:\", \"centerY\")) || H * 0.6;\n\n  const window = make(\"SBFTouchPassThroughWindow\")\n    .call(\"initWithWindowScene:role:debugName:\", scene, null, \"SideButton\");\n  ui = { window, target: make(TARGET) };\n  window.setHidden_(true);\n  window.call(\"setFrame:\", [0, 0, W, H]);\n  window.call(\"setWindowLevel:\", 1999);        // 低于系统弹窗\n  window.setBackgroundColor_(cls(\"UIColor\").call(\"clearColor\"));\n  whenGone(window, \"setHidden:\", 1);\n\n  ui.button = make(\"UIView\").call(\"initWithFrame:\", [0, 0, 68, 52]);\n  ui.button.setBackgroundColor_(restColor());\n  ui.button.setClipsToBounds_(true);\n  const layer = ui.button.layer();\n  layer.call(\"setShadowOpacity:\", 0.35);\n  layer.call(\"setShadowRadius:\", 5);\n  layer.call(\"setShadowOffset:\", [0, 0]);\n  ui.button.setIsAccessibilityElement_(true);\n  ui.button.setAccessibilityLabel_(\"侧边功能按钮\");\n  ui.button.setAccessibilityTraits_(1);        // button\n\n  ui.icon = make(\"UIImageView\").call(\"initWithImage:\",\n    cls(\"UIImage\").call(\"systemImageNamed:\", \"bolt.fill\"));\n  ui.icon.setTintColor_(cls(\"UIColor\").call(\"whiteColor\"));\n  ui.icon.setContentMode_(1);\n  ui.icon.setUserInteractionEnabled_(false);\n  ui.button.addSubview_(ui.icon);\n  window.addSubview_(ui.button);\n\n  ui.haptic = make(\"UIImpactFeedbackGenerator\").call(\"initWithStyle:\", 1);\n  gesture(\"UITapGestureRecognizer\", TAP, ui.button);\n  gesture(\"UIPanGestureRecognizer\", PAN, ui.button);\n\n  landscape = app.activeInterfaceOrientation() >= 3;\n  layout();\n  updateVisibility(locked());\n  const wf = [\"WFWorkflowRunRequest\", \"WFWorkflowDatabaseRunDescriptor\",\n              \"WFWorkflowRunnerClient\"].filter(n => !cls(n));\n  log(\"SideButton\", VERSION, \"ready, screen\", W + \" x \" + H,\n      wf.length ? \"缺少运行接口: \" + wf.join(\",\") : \"静默运行接口就绪\");\n}\n\n// ---- 手势入口 ----\nfunction panned(recognizer) {\n  const step = recognizer.state();\n  if (step === 1) { dragFrom = centerY; return; }\n  if (!dragFrom && dragFrom !== 0) return;\n  const moved = recognizer.call(\"translationInView:\", ui.window);\n  if (Math.abs(moved[1]) > 8) suppressTapUntil = Date.now() + 400;\n  centerY = clamp(dragFrom + moved[1], 90, H - 90);\n  layout();\n  if (step >= 3) {\n    state.call(\"setObject:forKey:\", centerY, \"centerY\");\n    dragFrom = null;\n  }\n}\nconst targetClass = cls(TARGET);\nif (targetClass && targetClass.instancesRespondToSelector_(ACTION)) {\n  hook(TARGET, ACTION, (self, orig, recognizer) => {\n    const name = recognizer && recognizer.name ? recognizer.name() : null;\n    if (name !== TAP && name !== PAN) return orig();\n    // 自己的手势出错也必须在这里结束，不能交给 iOS 的原方法\n    try {\n      if (!ui || !on) return;\n      if (name === TAP) tapped(); else panned(recognizer);\n    } catch (e) { log(\"SideButton gesture\", String(e)); }\n  });\n} else {\n  log(\"SideButton 此 iOS 没有手势入口，按钮不会响应\");\n}\n\nhook(\"SBLockStateAggregator\", \"_updateLockState\", (self, orig) => {\n  orig();\n  updateVisibility(self.lockState() !== 0);\n});\nhook(\"SBWallpaperController\",\n  \"activeInterfaceOrientationDidChangeToOrientation:willAnimateWithDuration:fromOrientation:\",\n  (self, orig, to) => {\n    orig();\n    landscape = to >= 3;\n    updateVisibility(locked());\n  });\n\nonPrefs(() => { layout(); updateVisibility(locked()); });\nonSwitch(value => { on = !!value; waiting = 0; updateVisibility(locked()); });\nafter(1, build);\n"
+}

@@ -1,319 +1,319 @@
 {
- "name": "yu 的小源",
- "description": "常熟阿诺给 yu 写的小插件。",
- "packages": [
-  {
-   "id": "com.yu.actionsilent",
-   "name": "操作按钮静默版",
-   "version": "1.0",
-   "author": "常熟阿诺",
-   "description": "机身侧边操作按钮：按一下、按两下分别静默运行两个不同的快捷指令，不打开「快捷指令」App、不跳转。替代内置 RealActionButton。长按仍执行 iOS 设置里的功能。",
-   "section": "系统",
-   "file": "packages/com.yu.actionsilent-1.0.json",
-   "sha256": "b1d220656dedce8b87a48e3ab63800e7e19d43ab1174b11d1af4a37ce230b45b"
-  },
-  {
-   "id": "com.ting.snip",
-   "name": "Screen Snip（截图汉化版）",
-   "version": "0.7.3.1",
-   "author": "ting",
-   "description": "区域、全屏和长截图，支持钉图、标注、OCR、翻译和 iPhone Duo。已在 iPhone 15（iOS 27.0.1）测试。相机控制为实验功能。原作者 ting，简体汉化：常熟阿诺。",
-   "section": "工具",
-   "file": "packages/com.ting.snip-0.7.3.1.json",
-   "sha256": "b70343afe9c7d42e50a70cf4eadb6d38a1059105d097080fad5f097e28b978bc",
-   "icon": "com.ting.snip.png"
-  },
-  {
-   "id": "io.github.strezzy.bannerflux",
-   "name": "果冻通知 Jelly（汉化版）",
-   "version": "1.0.1.1",
-   "author": "Strezzy",
-   "description": "通知从灵动岛展开成染色液态玻璃。13 种动画可选，或用「随机」轮换。原作者 Strezzy，简体汉化：常熟阿诺。",
-   "section": "动画",
-   "file": "packages/io.github.strezzy.bannerflux-1.0.1.1.json",
-   "sha256": "be526e5fdc44b8d2b7e42d36206f2b5c2dc324c2a1be2f32435f15fc574832ca"
-  },
-  {
-   "id": "io.github.strezzy.dragcoefficient",
-   "name": "动画速度 Drag Coefficient（汉化版）",
-   "version": "0.1.0.1",
-   "author": "Strezzy",
-   "description": "用一个滑杆调整 App 打开和关闭动画时长。jinsb 2.4.0 实验版。基于 Kolbicz 的概念和 Fluidity 移植。原作者 Strezzy，简体汉化：常熟阿诺。",
-   "section": "动画",
-   "file": "packages/io.github.strezzy.dragcoefficient-0.1.0.1.json",
-   "sha256": "afb3032ee63e8d615ab7a2ef0683e8b1ae6efdaae8692192ff348138df441726"
-  },
-  {
-   "id": "io.github.strezzy.drift",
-   "name": "飘落粒子 Drift（汉化版）",
-   "version": "0.1.11.1",
-   "author": "Strezzy",
-   "description": "主屏幕季节粒子，可选在图标上收集积雪。实验版。原作者 Strezzy，简体汉化：常熟阿诺。",
-   "section": "动画",
-   "file": "packages/io.github.strezzy.drift-0.1.11.1.json",
-   "sha256": "7d4c9b7d32cf1f2ff716d2bdb627b05f28fdf2fe71f387878539f398117adc89"
-  },
-  {
-   "id": "io.github.strezzy.pulse",
-   "name": "角标脉冲 Pulse（汉化版）",
-   "version": "0.1.23.1",
-   "author": "Strezzy",
-   "description": "通知角标带 App 颜色光晕，可调橡胶、拉扯或卡通混乱弹跳。锁屏或在其他 App 时暂停（支持的设备）。原作者 Strezzy，简体汉化：常熟阿诺。",
-   "section": "动画",
-   "file": "packages/io.github.strezzy.pulse-0.1.23.1.json",
-   "sha256": "b70f5fc7e74b7eebcd8794581fbe0f4159ec90d9f8e939976b974fda76c677d4"
-  },
-  {
-   "id": "io.github.strezzy.slipstream",
-   "name": "灵动岛吞卡 Chomp（汉化版）",
-   "version": "1.1.0.1",
-   "author": "Strezzy",
-   "description": "把 App 卡片滑进贪吃的灵动岛。16 种效果可选，带同步震动。打开「贪吃模式」会有好奇眼睛、口水，把卡片拉走还会瞪你。灵感来自 Billie 的 Swallow。原作者 Strezzy，简体汉化：常熟阿诺。",
-   "section": "动画",
-   "file": "packages/io.github.strezzy.slipstream-1.1.0.1.json",
-   "sha256": "fed28f2d639024569d375fb24d35b07dfe364e4c9d3b46f4d7cca235c61893dc"
-  },
-  {
-   "id": "io.github.strezzy.voltcapsule",
-   "name": "电量胶囊 Volt Capsule（汉化版）",
-   "version": "0.1.13.1",
-   "author": "Strezzy",
-   "description": "电池、Wi-Fi 和蜂窝信号合一胶囊。选「水族箱」是玻璃质感，「卡通水族箱」是原版三种动画风格。可选体感水波。原作者 Strezzy，简体汉化：常熟阿诺。",
-   "section": "动画",
-   "only": "bar",
-   "file": "packages/io.github.strezzy.voltcapsule-0.1.13.1.json",
-   "sha256": "5ba945ef66ae046770ef7dda7be28cee860c917ab8107152dd794a95337f85d8"
-  },
-  {
-   "id": "dev.licht.glassisland",
-   "name": "玻璃灵动岛 GlassIsland（汉化版）",
-   "version": "0.1.2.1",
-   "author": "Licht",
-   "description": "展开的灵动岛控件背景从黑色渐变为玻璃效果。iOS 27 实验版，紧凑状态的灵动岛保持黑色。原作者 Licht，简体汉化：常熟阿诺。",
-   "section": "灵动岛",
-   "file": "packages/dev.licht.glassisland-0.1.2.1.json",
-   "sha256": "b92147fbbfaa621a43bf8bff8b256c11e8287452521ede00a1c1a7c322f6e1ea"
-  },
-  {
-   "id": "com.34306.lockhtml",
-   "name": "锁屏网页 LockHTML Reborn（汉化版）",
-   "version": "1.3.1",
-   "author": "jxyytf",
-   "description": "锁屏后面放实时网页或动画 HTML。用内置动画，或指向任意网址（你托管的页面、着色器、CodePen）。渲染在壁纸之上、时钟和通知之下。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "锁屏",
-   "file": "packages/com.34306.lockhtml-1.3.1.json",
-   "sha256": "ae1ae82f7c7990b957ad05c2e227c23d4350abc85e13bafb4189ac8affcea3dc"
-  },
-  {
-   "id": "com.34306.videolockscreen",
-   "name": "锁屏视频 VideoLockscreen（汉化版）",
-   "version": "1.8.1",
-   "author": "jxyytf",
-   "description": "锁屏后面循环播放视频。把片段存为「文件」里 jinsb 文件夹的 lockscreen.mov 或 lockscreen.mp4。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "锁屏",
-   "file": "packages/com.34306.videolockscreen-1.8.1.json",
-   "sha256": "ab29e549528c5ae1fb86c372626f20a3964fc2f82b8cac72fcb71e0a00685e63"
-  },
-  {
-   "id": "com.jxyytf.axon27",
-   "name": "锁屏通知分组 Axon27（汉化版）",
-   "version": "1.0.1",
-   "author": "jxyytf",
-   "description": "时钟下方一排显示通知来自哪些 App。点一个只看它的通知，再点看全部。灵感来自 Nepeta 的 Axon。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "锁屏",
-   "file": "packages/com.jxyytf.axon27-1.0.1.json",
-   "sha256": "91373d340724815ec9f6461b6a1a04f1a07361077686f6754a1e525f1f9525b1"
-  },
-  {
-   "id": "com.jxyytf.barmoji",
-   "name": "键盘表情栏 Barmoji Reborn（汉化版）",
-   "version": "1.0.1",
-   "author": "jxyytf",
-   "description": "键盘下方空白处一排 emoji，点一个就输入。需要较新的 jinsb 并打开 Stay without jinsb。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "键盘",
-   "file": "packages/com.jxyytf.barmoji-1.0.1.json",
-   "sha256": "0adeade17855e0e87c7c241445ab401af9c38c7f2f06c637bd38c042e6fd32f1"
-  },
-  {
-   "id": "com.jxyytf.carriername",
-   "name": "运营商名称 Carrier Name（汉化版）",
-   "version": "1.0.1",
-   "author": "jxyytf",
-   "description": "在 iOS 显示运营商名称的位置写你自己的文字：锁屏和控制中心。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "状态栏",
-   "file": "packages/com.jxyytf.carriername-1.0.1.json",
-   "sha256": "4e1547cc5f02978008adfa106360d622321bc2c2ac212a8c33803236983a3047"
-  },
-  {
-   "id": "com.jxyytf.edgeglow",
-   "name": "屏幕边缘光 Edge Glow（汉化版）",
-   "version": "1.1.1",
-   "author": "jxyytf",
-   "description": "通知、充电、低电量和新歌时，光沿屏幕边缘流动。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "系统",
-   "file": "packages/com.jxyytf.edgeglow-1.1.1.json",
-   "sha256": "1247dd68bd46646e69874c591ba20e0f7bcff7d45b51108388fa47a90d3b5476"
-  },
-  {
-   "id": "com.jxyytf.iconchanger",
-   "name": "换图标 Icon Changer（汉化版）",
-   "version": "1.0.1",
-   "author": "jxyytf",
-   "description": "任意照片做 App 图标：长按 App，点「更换图标」选一张。不用填包名，原图标一键恢复。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "主屏幕",
-   "file": "packages/com.jxyytf.iconchanger-1.0.1.json",
-   "sha256": "d0d0482477e8a863511b39c62d387550575ab325bc960921100e0218c26303bc"
-  },
-  {
-   "id": "com.jxyytf.lagoon",
-   "name": "灵动岛通知 Lagoon（汉化版）",
-   "version": "1.1.1",
-   "author": "jxyytf",
-   "description": "通知从灵动岛长出来，液态玻璃带 App 颜色。点一下读全文。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "系统",
-   "file": "packages/com.jxyytf.lagoon-1.1.1.json",
-   "sha256": "a4b0c4847e5bc483914867532619b935ca113a09c62095d505bfb48e09472af9"
-  },
-  {
-   "id": "com.jxyytf.lastlook",
-   "name": "锁屏速览 LastLook Reborn（汉化版）",
-   "version": "1.0.1",
-   "author": "jxyytf",
-   "description": "锁上 iPhone 屏幕变黑，只显示时间和错过通知的 App。显示几秒或一直显示。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "锁屏",
-   "file": "packages/com.jxyytf.lastlook-1.0.1.json",
-   "sha256": "fdc60a051e4bf538e1bbc625b9e2ae5b25b667fe7e15779bcb433c0a8480ea2b"
-  },
-  {
-   "id": "com.jxyytf.locationtoggle",
-   "name": "定位开关 Location Toggle（汉化版）",
-   "version": "1.0.1",
-   "author": "jxyytf",
-   "description": "在控制中心一键开关定位服务。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "控制中心",
-   "file": "packages/com.jxyytf.locationtoggle-1.0.1.json",
-   "sha256": "a9be6acbfcbc03b027319797cdcf6f077ae4c9b8c477eaf87f256b9a593bb069"
-  },
-  {
-   "id": "com.jxyytf.shortlook",
-   "name": "通知亮屏 ShortLook Reborn（汉化版）",
-   "version": "1.2.1",
-   "author": "jxyytf",
-   "description": "通知像 Apple Watch 一样点亮锁屏：大图标或发送者头像、名字，带 App 颜色光晕。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "锁屏",
-   "file": "packages/com.jxyytf.shortlook-1.2.1.json",
-   "sha256": "7e24d0796f90e6fa3c262322add6696eac86b3acec13da94cf03f0baf1e24755"
-  },
-  {
-   "id": "com.jxyytf.slidetounlock",
-   "name": "滑动解锁 Slide to Unlock（汉化版）",
-   "version": "1.1.1",
-   "author": "jxyytf",
-   "description": "经典滑动解锁回来了：玻璃、原版外观或只有文字，文字和颜色自定义。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "锁屏",
-   "file": "packages/com.jxyytf.slidetounlock-1.1.1.json",
-   "sha256": "9ef1aec9b3434245ed7ce9381ff5baf60a604a91339325fe1028411505d8339c"
-  },
-  {
-   "id": "com.jxyytf.volumebar",
-   "name": "音量条 Volume Bar（汉化版）",
-   "version": "1.0.1",
-   "author": "jxyytf",
-   "description": "iOS 音量条的颜色、形状和位置自定义，拖动照常。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "系统",
-   "file": "packages/com.jxyytf.volumebar-1.0.1.json",
-   "sha256": "edc7dc18a069cd1c890735a695005f2e059bf51d0364e632ee56b40c24e618f6"
-  },
-  {
-   "id": "com.jxyytf.zeppelin",
-   "name": "状态栏文字 Zeppelin Reborn（汉化版）",
-   "version": "1.2.1",
-   "author": "jxyytf",
-   "description": "时钟旁自定义文字或 emoji，渐变状态栏，信号格换爱心、星星或圆点。原作者 jxyytf，简体汉化：常熟阿诺。",
-   "section": "系统",
-   "file": "packages/com.jxyytf.zeppelin-1.2.1.json",
-   "sha256": "a687c4bb8f0d4018d63ae94646ce5da863ee07f00a6c1fd5b64ef507afb7b748"
-  },
-  {
-   "id": "com.johndie.pulloverpro",
-   "name": "侧拉悬浮窗 PullOver Pro（汉化版）",
-   "version": "1.1.2.1",
-   "author": "c1d3r, Jond_ie",
-   "description": "把第二个 App 浮在正在用的 App 上方。按住把手从最近应用或收藏中选择。原作 c1d3r，简体汉化：常熟阿诺。",
-   "section": "系统",
-   "file": "packages/com.johndie.pulloverpro-1.1.2.1.json",
-   "sha256": "91d6db11db71d8f384557a8eb6a7fee7039671ebca4f97b4cfcd383c9cd658d1"
-  },
-  {
-   "id": "com.lober26.clockfix",
-   "name": "秒数时钟修复 2nd Clock Fix（汉化版）",
-   "version": "1.0.0.1",
-   "author": "Lober26",
-   "description": "给双行时钟 2nd 用的。切换 App 时保持时间和日期大小不变。打开 2nd，两个插件设成相同大小。原作者 Lober26，简体汉化：常熟阿诺。",
-   "section": "状态栏",
-   "file": "packages/com.lober26.clockfix-1.0.0.1.json",
-   "sha256": "43350addb2293b8d78d0cf4c9415d155788b2ba0e8f9b0d0d6d512af2018e349"
-  },
-  {
-   "id": "com.lober26.duobar.capsule",
-   "name": "灵动岛胶囊 DuoBar Capsule（汉化版）",
-   "version": "1.2.0.1",
-   "author": "Lober26",
-   "description": "右侧胶囊：电量、Wi-Fi 和四点信号。轮廓全填充，信号点处留缺口，低电量模式变黄，支持 5G 和第二张 SIM。灵感来自 DuoBar（34306）。Ring 和 Capsule 可同时开，只有一个样式生效。原作者 Lober26，简体汉化：常熟阿诺。",
-   "section": "状态栏",
-   "file": "packages/com.lober26.duobar.capsule-1.2.0.1.json",
-   "sha256": "04724816879689ecbdc1f1e9264638fb89d5a23724ffa29adaeab8860c0be257"
-  },
-  {
-   "id": "com.nightvibes33.notodayview",
-   "name": "隐藏今日视图 NoTodayView（汉化版）",
-   "version": "1.0.5.1",
-   "author": "ZYN",
-   "description": "彻底阻止从第 1 页滑入今日视图（包括快速连续滑动），不影响键盘和上滑回主屏。原作者 ZYN，简体汉化：常熟阿诺。",
-   "section": "主屏幕",
-   "file": "packages/com.nightvibes33.notodayview-1.0.5.1.json",
-   "sha256": "6da1f0bd9072fa1cf6160148ed6a1a52d538099ec914809b36e1dd6b741de844"
-  },
-  {
-   "id": "com.romashkatea.fluidity",
-   "name": "动画速度 Fluidity（汉化版）",
-   "version": "1.0.1",
-   "author": "Romashka",
-   "description": "SpringBoard App 打开和关闭动画速度，实时生效不用注销。原作者 Romashka，简体汉化：常熟阿诺。",
-   "section": "动画",
-   "file": "packages/com.romashkatea.fluidity-1.0.1.json",
-   "sha256": "d0498dfa76330cd592ccd1df6e4ae4f10d322d3dd90a1988e78b976b4b61ebfb"
-  },
-  {
-   "id": "com.johndie.taptolock",
-   "name": "双击空白锁屏 Tap to Lock（汉化版）",
-   "version": "1.0.0.1",
-   "author": "Jond_ie",
-   "description": "双击主屏幕空白处锁定手机。原作者 Jond_ie，简体汉化：常熟阿诺。",
-   "section": "主屏幕",
-   "file": "packages/com.johndie.taptolock-1.0.0.1.json",
-   "sha256": "5cd0bfe80613db3b018d57a91b2defa728cf3f0f4d746099e6d77859372c3b45"
-  },
-  {
-   "id": "com.johndie.faceskip",
-   "name": "Face ID 自动解锁 FaceSkip（汉化版）",
-   "version": "1.0.1.3",
-   "author": "Jond_ie; slower-than-stock range by port",
-   "description": "Face ID 解锁后不用上滑，直接进主屏幕。可设解锁延迟；解锁动画速度调节可关，关掉后只自动解锁、动画交给其他插件（如 Duo 展开）。原作者 Jond_ie，简体汉化：常熟阿诺。",
-   "section": "锁屏",
-   "file": "packages/com.johndie.faceskip-1.0.1.3.json",
-   "sha256": "c23acb8adcfee871b3484e4d40f33847ee185c41777f7eaedcef258fe95e60e7"
-  },
-  {
-   "id": "com.myname.duounfold",
-   "name": "Duo 展开效果（去系统动画+锁屏动画版）",
-   "version": "1.0.0-zh3",
-   "author": "baban-bomzh · 007over汉化 · 常熟阿诺改",
-   "description": "解锁时播放类似 iPhone Duo 的展开动画并去掉系统原生解锁动画；锁屏时播放反向收缩动画。原作者 baban-bomzh，007over 汉化，常熟阿诺改版。",
-   "section": "界面",
-   "file": "packages/com.myname.duounfold-1.0.0-zh3.json",
-   "sha256": "5b100c48501478db9fd60d6ec7ba42b577ef23d249d8b774ec100a492f786b68"
-  }
- ],
- "icon": "icon.png"
+  "name": "yu 的小源",
+  "description": "常熟阿诺给 yu 写的小插件。",
+  "packages": [
+    {
+      "id": "com.yu.actionsilent",
+      "name": "操作按钮静默版",
+      "version": "1.0",
+      "author": "常熟阿诺",
+      "description": "机身侧边操作按钮：按一下、按两下分别静默运行两个不同的快捷指令，不打开「快捷指令」App、不跳转。替代内置 RealActionButton。长按仍执行 iOS 设置里的功能。",
+      "section": "系统",
+      "file": "packages/com.yu.actionsilent-1.0.json",
+      "sha256": "b1d220656dedce8b87a48e3ab63800e7e19d43ab1174b11d1af4a37ce230b45b"
+    },
+    {
+      "id": "com.ting.snip",
+      "name": "Screen Snip（截图汉化版）",
+      "version": "0.7.3.1",
+      "author": "ting",
+      "description": "区域、全屏和长截图，支持钉图、标注、OCR、翻译和 iPhone Duo。已在 iPhone 15（iOS 27.0.1）测试。相机控制为实验功能。原作者 ting，简体汉化：常熟阿诺。",
+      "section": "工具",
+      "file": "packages/com.ting.snip-0.7.3.1.json",
+      "sha256": "b70343afe9c7d42e50a70cf4eadb6d38a1059105d097080fad5f097e28b978bc",
+      "icon": "com.ting.snip.png"
+    },
+    {
+      "id": "io.github.strezzy.bannerflux",
+      "name": "果冻通知 Jelly（汉化版）",
+      "version": "1.0.1.1",
+      "author": "Strezzy",
+      "description": "通知从灵动岛展开成染色液态玻璃。13 种动画可选，或用「随机」轮换。原作者 Strezzy，简体汉化：常熟阿诺。",
+      "section": "动画",
+      "file": "packages/io.github.strezzy.bannerflux-1.0.1.1.json",
+      "sha256": "be526e5fdc44b8d2b7e42d36206f2b5c2dc324c2a1be2f32435f15fc574832ca"
+    },
+    {
+      "id": "io.github.strezzy.dragcoefficient",
+      "name": "动画速度 Drag Coefficient（汉化版）",
+      "version": "0.1.0.1",
+      "author": "Strezzy",
+      "description": "用一个滑杆调整 App 打开和关闭动画时长。jinsb 2.4.0 实验版。基于 Kolbicz 的概念和 Fluidity 移植。原作者 Strezzy，简体汉化：常熟阿诺。",
+      "section": "动画",
+      "file": "packages/io.github.strezzy.dragcoefficient-0.1.0.1.json",
+      "sha256": "afb3032ee63e8d615ab7a2ef0683e8b1ae6efdaae8692192ff348138df441726"
+    },
+    {
+      "id": "io.github.strezzy.drift",
+      "name": "飘落粒子 Drift（汉化版）",
+      "version": "0.1.11.1",
+      "author": "Strezzy",
+      "description": "主屏幕季节粒子，可选在图标上收集积雪。实验版。原作者 Strezzy，简体汉化：常熟阿诺。",
+      "section": "动画",
+      "file": "packages/io.github.strezzy.drift-0.1.11.1.json",
+      "sha256": "7d4c9b7d32cf1f2ff716d2bdb627b05f28fdf2fe71f387878539f398117adc89"
+    },
+    {
+      "id": "io.github.strezzy.pulse",
+      "name": "角标脉冲 Pulse（汉化版）",
+      "version": "0.1.23.1",
+      "author": "Strezzy",
+      "description": "通知角标带 App 颜色光晕，可调橡胶、拉扯或卡通混乱弹跳。锁屏或在其他 App 时暂停（支持的设备）。原作者 Strezzy，简体汉化：常熟阿诺。",
+      "section": "动画",
+      "file": "packages/io.github.strezzy.pulse-0.1.23.1.json",
+      "sha256": "b70f5fc7e74b7eebcd8794581fbe0f4159ec90d9f8e939976b974fda76c677d4"
+    },
+    {
+      "id": "io.github.strezzy.slipstream",
+      "name": "灵动岛吞卡 Chomp（汉化版）",
+      "version": "1.1.0.1",
+      "author": "Strezzy",
+      "description": "把 App 卡片滑进贪吃的灵动岛。16 种效果可选，带同步震动。打开「贪吃模式」会有好奇眼睛、口水，把卡片拉走还会瞪你。灵感来自 Billie 的 Swallow。原作者 Strezzy，简体汉化：常熟阿诺。",
+      "section": "动画",
+      "file": "packages/io.github.strezzy.slipstream-1.1.0.1.json",
+      "sha256": "fed28f2d639024569d375fb24d35b07dfe364e4c9d3b46f4d7cca235c61893dc"
+    },
+    {
+      "id": "io.github.strezzy.voltcapsule",
+      "name": "电量胶囊 Volt Capsule（汉化版）",
+      "version": "0.1.13.1",
+      "author": "Strezzy",
+      "description": "电池、Wi-Fi 和蜂窝信号合一胶囊。选「水族箱」是玻璃质感，「卡通水族箱」是原版三种动画风格。可选体感水波。原作者 Strezzy，简体汉化：常熟阿诺。",
+      "section": "动画",
+      "only": "bar",
+      "file": "packages/io.github.strezzy.voltcapsule-0.1.13.1.json",
+      "sha256": "5ba945ef66ae046770ef7dda7be28cee860c917ab8107152dd794a95337f85d8"
+    },
+    {
+      "id": "dev.licht.glassisland",
+      "name": "玻璃灵动岛 GlassIsland（汉化版）",
+      "version": "0.1.2.1",
+      "author": "Licht",
+      "description": "展开的灵动岛控件背景从黑色渐变为玻璃效果。iOS 27 实验版，紧凑状态的灵动岛保持黑色。原作者 Licht，简体汉化：常熟阿诺。",
+      "section": "灵动岛",
+      "file": "packages/dev.licht.glassisland-0.1.2.1.json",
+      "sha256": "b92147fbbfaa621a43bf8bff8b256c11e8287452521ede00a1c1a7c322f6e1ea"
+    },
+    {
+      "id": "com.34306.lockhtml",
+      "name": "锁屏网页 LockHTML Reborn（汉化版）",
+      "version": "1.3.1",
+      "author": "jxyytf",
+      "description": "锁屏后面放实时网页或动画 HTML。用内置动画，或指向任意网址（你托管的页面、着色器、CodePen）。渲染在壁纸之上、时钟和通知之下。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "锁屏",
+      "file": "packages/com.34306.lockhtml-1.3.1.json",
+      "sha256": "ae1ae82f7c7990b957ad05c2e227c23d4350abc85e13bafb4189ac8affcea3dc"
+    },
+    {
+      "id": "com.34306.videolockscreen",
+      "name": "锁屏视频 VideoLockscreen（汉化版）",
+      "version": "1.8.1",
+      "author": "jxyytf",
+      "description": "锁屏后面循环播放视频。把片段存为「文件」里 jinsb 文件夹的 lockscreen.mov 或 lockscreen.mp4。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "锁屏",
+      "file": "packages/com.34306.videolockscreen-1.8.1.json",
+      "sha256": "ab29e549528c5ae1fb86c372626f20a3964fc2f82b8cac72fcb71e0a00685e63"
+    },
+    {
+      "id": "com.jxyytf.axon27",
+      "name": "锁屏通知分组 Axon27（汉化版）",
+      "version": "1.0.1",
+      "author": "jxyytf",
+      "description": "时钟下方一排显示通知来自哪些 App。点一个只看它的通知，再点看全部。灵感来自 Nepeta 的 Axon。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "锁屏",
+      "file": "packages/com.jxyytf.axon27-1.0.1.json",
+      "sha256": "91373d340724815ec9f6461b6a1a04f1a07361077686f6754a1e525f1f9525b1"
+    },
+    {
+      "id": "com.jxyytf.barmoji",
+      "name": "键盘表情栏 Barmoji Reborn（汉化版）",
+      "version": "1.0.1",
+      "author": "jxyytf",
+      "description": "键盘下方空白处一排 emoji，点一个就输入。需要较新的 jinsb 并打开 Stay without jinsb。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "键盘",
+      "file": "packages/com.jxyytf.barmoji-1.0.1.json",
+      "sha256": "0adeade17855e0e87c7c241445ab401af9c38c7f2f06c637bd38c042e6fd32f1"
+    },
+    {
+      "id": "com.jxyytf.carriername",
+      "name": "运营商名称 Carrier Name（汉化版）",
+      "version": "1.0.1",
+      "author": "jxyytf",
+      "description": "在 iOS 显示运营商名称的位置写你自己的文字：锁屏和控制中心。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "状态栏",
+      "file": "packages/com.jxyytf.carriername-1.0.1.json",
+      "sha256": "4e1547cc5f02978008adfa106360d622321bc2c2ac212a8c33803236983a3047"
+    },
+    {
+      "id": "com.jxyytf.edgeglow",
+      "name": "屏幕边缘光 Edge Glow（汉化版）",
+      "version": "1.1.1",
+      "author": "jxyytf",
+      "description": "通知、充电、低电量和新歌时，光沿屏幕边缘流动。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "系统",
+      "file": "packages/com.jxyytf.edgeglow-1.1.1.json",
+      "sha256": "1247dd68bd46646e69874c591ba20e0f7bcff7d45b51108388fa47a90d3b5476"
+    },
+    {
+      "id": "com.jxyytf.iconchanger",
+      "name": "换图标 Icon Changer（汉化版）",
+      "version": "1.0.1",
+      "author": "jxyytf",
+      "description": "任意照片做 App 图标：长按 App，点「更换图标」选一张。不用填包名，原图标一键恢复。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "主屏幕",
+      "file": "packages/com.jxyytf.iconchanger-1.0.1.json",
+      "sha256": "d0d0482477e8a863511b39c62d387550575ab325bc960921100e0218c26303bc"
+    },
+    {
+      "id": "com.jxyytf.lagoon",
+      "name": "灵动岛通知 Lagoon（汉化版）",
+      "version": "1.1.1",
+      "author": "jxyytf",
+      "description": "通知从灵动岛长出来，液态玻璃带 App 颜色。点一下读全文。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "系统",
+      "file": "packages/com.jxyytf.lagoon-1.1.1.json",
+      "sha256": "a4b0c4847e5bc483914867532619b935ca113a09c62095d505bfb48e09472af9"
+    },
+    {
+      "id": "com.jxyytf.lastlook",
+      "name": "锁屏速览 LastLook Reborn（汉化版）",
+      "version": "1.0.1",
+      "author": "jxyytf",
+      "description": "锁上 iPhone 屏幕变黑，只显示时间和错过通知的 App。显示几秒或一直显示。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "锁屏",
+      "file": "packages/com.jxyytf.lastlook-1.0.1.json",
+      "sha256": "fdc60a051e4bf538e1bbc625b9e2ae5b25b667fe7e15779bcb433c0a8480ea2b"
+    },
+    {
+      "id": "com.jxyytf.locationtoggle",
+      "name": "定位开关 Location Toggle（汉化版）",
+      "version": "1.0.1",
+      "author": "jxyytf",
+      "description": "在控制中心一键开关定位服务。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "控制中心",
+      "file": "packages/com.jxyytf.locationtoggle-1.0.1.json",
+      "sha256": "a9be6acbfcbc03b027319797cdcf6f077ae4c9b8c477eaf87f256b9a593bb069"
+    },
+    {
+      "id": "com.jxyytf.shortlook",
+      "name": "通知亮屏 ShortLook Reborn（汉化版）",
+      "version": "1.2.1",
+      "author": "jxyytf",
+      "description": "通知像 Apple Watch 一样点亮锁屏：大图标或发送者头像、名字，带 App 颜色光晕。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "锁屏",
+      "file": "packages/com.jxyytf.shortlook-1.2.1.json",
+      "sha256": "7e24d0796f90e6fa3c262322add6696eac86b3acec13da94cf03f0baf1e24755"
+    },
+    {
+      "id": "com.jxyytf.slidetounlock",
+      "name": "滑动解锁 Slide to Unlock（汉化版）",
+      "version": "1.1.1",
+      "author": "jxyytf",
+      "description": "经典滑动解锁回来了：玻璃、原版外观或只有文字，文字和颜色自定义。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "锁屏",
+      "file": "packages/com.jxyytf.slidetounlock-1.1.1.json",
+      "sha256": "9ef1aec9b3434245ed7ce9381ff5baf60a604a91339325fe1028411505d8339c"
+    },
+    {
+      "id": "com.jxyytf.volumebar",
+      "name": "音量条 Volume Bar（汉化版）",
+      "version": "1.0.1",
+      "author": "jxyytf",
+      "description": "iOS 音量条的颜色、形状和位置自定义，拖动照常。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "系统",
+      "file": "packages/com.jxyytf.volumebar-1.0.1.json",
+      "sha256": "edc7dc18a069cd1c890735a695005f2e059bf51d0364e632ee56b40c24e618f6"
+    },
+    {
+      "id": "com.jxyytf.zeppelin",
+      "name": "状态栏文字 Zeppelin Reborn（汉化版）",
+      "version": "1.2.1",
+      "author": "jxyytf",
+      "description": "时钟旁自定义文字或 emoji，渐变状态栏，信号格换爱心、星星或圆点。原作者 jxyytf，简体汉化：常熟阿诺。",
+      "section": "系统",
+      "file": "packages/com.jxyytf.zeppelin-1.2.1.json",
+      "sha256": "a687c4bb8f0d4018d63ae94646ce5da863ee07f00a6c1fd5b64ef507afb7b748"
+    },
+    {
+      "id": "com.johndie.pulloverpro",
+      "name": "侧拉悬浮窗 PullOver Pro（汉化版）",
+      "version": "1.1.2.1",
+      "author": "c1d3r, Jond_ie",
+      "description": "把第二个 App 浮在正在用的 App 上方。按住把手从最近应用或收藏中选择。原作 c1d3r，简体汉化：常熟阿诺。",
+      "section": "系统",
+      "file": "packages/com.johndie.pulloverpro-1.1.2.1.json",
+      "sha256": "91d6db11db71d8f384557a8eb6a7fee7039671ebca4f97b4cfcd383c9cd658d1"
+    },
+    {
+      "id": "com.lober26.clockfix",
+      "name": "秒数时钟修复 2nd Clock Fix（汉化版）",
+      "version": "1.0.0.1",
+      "author": "Lober26",
+      "description": "给双行时钟 2nd 用的。切换 App 时保持时间和日期大小不变。打开 2nd，两个插件设成相同大小。原作者 Lober26，简体汉化：常熟阿诺。",
+      "section": "状态栏",
+      "file": "packages/com.lober26.clockfix-1.0.0.1.json",
+      "sha256": "43350addb2293b8d78d0cf4c9415d155788b2ba0e8f9b0d0d6d512af2018e349"
+    },
+    {
+      "id": "com.lober26.duobar.capsule",
+      "name": "灵动岛胶囊 DuoBar Capsule（汉化版）",
+      "version": "1.2.0.1",
+      "author": "Lober26",
+      "description": "右侧胶囊：电量、Wi-Fi 和四点信号。轮廓全填充，信号点处留缺口，低电量模式变黄，支持 5G 和第二张 SIM。灵感来自 DuoBar（34306）。Ring 和 Capsule 可同时开，只有一个样式生效。原作者 Lober26，简体汉化：常熟阿诺。",
+      "section": "状态栏",
+      "file": "packages/com.lober26.duobar.capsule-1.2.0.1.json",
+      "sha256": "04724816879689ecbdc1f1e9264638fb89d5a23724ffa29adaeab8860c0be257"
+    },
+    {
+      "id": "com.nightvibes33.notodayview",
+      "name": "隐藏今日视图 NoTodayView（汉化版）",
+      "version": "1.0.5.1",
+      "author": "ZYN",
+      "description": "彻底阻止从第 1 页滑入今日视图（包括快速连续滑动），不影响键盘和上滑回主屏。原作者 ZYN，简体汉化：常熟阿诺。",
+      "section": "主屏幕",
+      "file": "packages/com.nightvibes33.notodayview-1.0.5.1.json",
+      "sha256": "6da1f0bd9072fa1cf6160148ed6a1a52d538099ec914809b36e1dd6b741de844"
+    },
+    {
+      "id": "com.romashkatea.fluidity",
+      "name": "动画速度 Fluidity（汉化版）",
+      "version": "1.0.1",
+      "author": "Romashka",
+      "description": "SpringBoard App 打开和关闭动画速度，实时生效不用注销。原作者 Romashka，简体汉化：常熟阿诺。",
+      "section": "动画",
+      "file": "packages/com.romashkatea.fluidity-1.0.1.json",
+      "sha256": "d0498dfa76330cd592ccd1df6e4ae4f10d322d3dd90a1988e78b976b4b61ebfb"
+    },
+    {
+      "id": "com.johndie.taptolock",
+      "name": "双击空白锁屏 Tap to Lock（汉化版）",
+      "version": "1.0.0.1",
+      "author": "Jond_ie",
+      "description": "双击主屏幕空白处锁定手机。原作者 Jond_ie，简体汉化：常熟阿诺。",
+      "section": "主屏幕",
+      "file": "packages/com.johndie.taptolock-1.0.0.1.json",
+      "sha256": "5cd0bfe80613db3b018d57a91b2defa728cf3f0f4d746099e6d77859372c3b45"
+    },
+    {
+      "id": "com.johndie.faceskip",
+      "name": "Face ID 自动解锁 FaceSkip（汉化版）",
+      "version": "1.0.1.3",
+      "author": "Jond_ie; slower-than-stock range by port",
+      "description": "Face ID 解锁后不用上滑，直接进主屏幕。可设解锁延迟；解锁动画速度调节可关，关掉后只自动解锁、动画交给其他插件（如 Duo 展开）。原作者 Jond_ie，简体汉化：常熟阿诺。",
+      "section": "锁屏",
+      "file": "packages/com.johndie.faceskip-1.0.1.3.json",
+      "sha256": "c23acb8adcfee871b3484e4d40f33847ee185c41777f7eaedcef258fe95e60e7"
+    },
+    {
+      "id": "com.myname.duounfold",
+      "name": "Duo 展开效果（去系统动画+锁屏动画版）",
+      "version": "1.0.0-zh4",
+      "author": "baban-bomzh · 007over汉化 · 常熟阿诺改",
+      "description": "解锁时播放类似 iPhone Duo 的展开动画并去掉系统原生解锁动画；锁屏时播放反向收缩动画。原作者 baban-bomzh，007over 汉化，常熟阿诺改版。",
+      "section": "界面",
+      "file": "packages/com.myname.duounfold-1.0.0-zh4.json",
+      "sha256": "8134deca31c8d44bcebf3ffda1f5e3ceff30f4b65829089fdc936f6f23c39841"
+    }
+  ],
+  "icon": "icon.png"
 }

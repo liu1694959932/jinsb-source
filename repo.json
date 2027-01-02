@@ -32,6 +32,17 @@
    "section": "系统",
    "file": "packages/com.yu.actionsilent-1.0.json",
    "sha256": "b1d220656dedce8b87a48e3ab63800e7e19d43ab1174b11d1af4a37ce230b45b"
+  },
+  {
+   "id": "com.ting.snip",
+   "name": "Screen Snip（截图汉化版）",
+   "version": "0.7.3.1",
+   "author": "ting",
+   "description": "区域、全屏和长截图，支持钉图、标注、OCR、翻译和 iPhone Duo。已在 iPhone 15（iOS 27.0.1）测试。相机控制为实验功能。原作者 ting，简体汉化：常熟阿诺。",
+   "section": "工具",
+   "file": "packages/com.ting.snip-0.7.3.1.json",
+   "sha256": "b70343afe9c7d42e50a70cf4eadb6d38a1059105d097080fad5f097e28b978bc",
+   "icon": "com.ting.snip.png"
   }
  ],
  "icon": "icon.png"

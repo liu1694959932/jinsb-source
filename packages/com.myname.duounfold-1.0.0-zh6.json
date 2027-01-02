@@ -1,0 +1,66 @@
+{
+  "id": "com.myname.duounfold",
+  "name": "Duo 展开效果（去系统动画+锁屏动画+图标波浪版）",
+  "version": "1.0.0-zh6",
+  "author": "baban-bomzh · 007over汉化 · 常熟阿诺改",
+  "description": "解锁时播放类似 iPhone Duo 的展开动画并去掉系统原生解锁动画；锁屏时播放反向收缩动画；图标按位置逐个错开形成波浪。原作者 baban-bomzh，007over 汉化，常熟阿诺改版。",
+  "section": "界面",
+  "prefs": [
+    {
+      "key": "test",
+      "title": "测试（4 秒后）",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "duration",
+      "title": "时长 (ms)",
+      "kind": "slider",
+      "default": 700,
+      "min": 300,
+      "max": 1500,
+      "step": 50
+    },
+    {
+      "key": "blur",
+      "title": "模糊",
+      "kind": "slider",
+      "default": 24,
+      "min": 5,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "key": "zoom",
+      "title": "变形 (%)",
+      "kind": "slider",
+      "default": 12,
+      "min": 0,
+      "max": 25,
+      "step": 1
+    },
+    {
+      "key": "killStock",
+      "title": "去掉系统解锁动画",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "lockAnim",
+      "title": "Duo 锁屏动画",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "wave",
+      "title": "图标波浪效果",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "kind": "note",
+      "title": "关掉上面开关恢复系统动画（需重新注入）。和 FaceSkip 同时开可能冲突。"
+    }
+  ],
+  "script": "// Duo Unfold 1.0.0 — 解锁时类似 iPhone Duo 的展开动画，锁屏时反向收缩。jinsb，iOS 27.0–27.2.1。\n// 改版（常熟阿诺）：把系统原生解锁动画（锁屏滑走+图标飞入）的弹簧 response 压到接近 0，\n// 原生动画近乎瞬间完成，只剩 Duo 展开；锁定期间预先把主屏幕层透明度压低，避免闪一下清晰桌面。\n// zh3 新增 Duo 锁屏动画：hook 锁屏触发，先播反向缩放+模糊收缩，再放行系统锁屏熄屏。\n// zh4：zh3 的 lockUIFromSource:withOptions: 真机没被调用，改同时 hook 多个锁屏候选入口，\n// 每个入口打日志 DUO lock via <入口>，定位 iOS 27 实际入口；防重入只播一次。\n// zh5：真机日志证实熄屏 state=1（亮屏 state=3），锁屏触发改按 state=1 播。\n// zh6：图标波浪——解锁/锁屏时每个 SBIconView 按距屏幕中心距离延迟依次缩放+淡入，\n// 中心先动、边缘后动（锁屏反向：边缘先收、中心后收）；找不到图标视图回退整层动画。\n// 原作者 baban-bomzh，007over 汉化。\nconst TARGETS = ['SBIconListView', 'SBDockView'];\nlet on = true, locked = null, busy = false, wasTest = false, armed = false;\nconst num = (k, d) => Number(pref(k)) > 0 ? Number(pref(k)) : d;\n\n// --- 压住系统原生解锁动画（方法同 FaceSkip：改 coverSheetTransitionsSettings 的弹簧 response）---\nconst SLIDE = ['response'];\nconst ICONS = ['iconsFlyInResponse', 'iconFlyZResponse', 'iconFlyAlphaResponse'];\nconst setter = name => 'set' + name[0].toUpperCase() + name.slice(1) + ':';\nlet springs = null;\nfunction findSprings() {\n  try {\n    const live = cls('CSLockScreenDomain').rootSettings().coverSheetTransitionsSettings();\n    const fresh = cls('CSCoverSheetTransitionsSettings').alloc().initWithDefaultValues();\n    springs = [];\n    for (const [target, stock, names] of [[live, fresh, SLIDE], [live.flyInSettings(), fresh.flyInSettings(), ICONS]]) {\n      if (target && stock) for (const name of names) springs.push({ target, name, stock: Number(stock.call(name)) });\n    }\n  } catch (e) { log('DUO springs: ' + e); springs = []; }\n}\nfunction applySprings() {\n  if (!springs) return;\n  const kill = on && pref('killStock') !== false;\n  for (const { target, name, stock } of springs) {\n    if (stock > 0) { try { target.call(setter(name), kill ? stock / 30 : stock); } catch (e) { log('DUO spring ' + name + ': ' + e); } }\n  }\n}\n\nfunction anim(layer, path, from, to, dur, key, ease, delay) {\n  const a = cls('CABasicAnimation').animationWithKeyPath_(path);\n  a.setFromValue_(from);\n  a.setToValue_(to);\n  a.setDuration_(dur);\n  a.setTimingFunction_(cls('CAMediaTimingFunction').functionWithName_(ease || 'easeOut'));\n  if (delay > 0) {\n    // 延迟期间保持 from 状态（backwards fill），到点再播\n    a.setBeginTime_(cls('NSProcessInfo').processInfo().systemUptime() + delay);\n    a.setFillMode_('backwards');\n  }\n  layer.addAnimation_forKey_(a, key);\n}\n\n// --- 图标波浪：定位单个 SBIconView，按距屏幕中心距离错开延迟 ---\n// 返回 [{layer, dist}]，dist 归一化 0(中心)~1(最远)；找不到图标返回空数组，调用方回退整层。\nfunction iconLayers() {\n  const out = [];\n  try {\n    for (const v of views('SBIconView')) {\n      try {\n        if (!v.window() || v.isHidden()) continue;\n        const win = v.window();\n        const r = v.convertRect_toView_(v.bounds(), win); // [x, y, w, h] 窗口坐标\n        const wb = win.bounds();\n        const cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;\n        const dx = cx - wb[2] / 2, dy = cy - wb[3] / 2;\n        out.push({ layer: v.layer(), dist: Math.sqrt(dx * dx + dy * dy) });\n      } catch (e) {}\n    }\n  } catch (e) { log('DUO wave icons: ' + e); }\n  if (out.length) {\n    const max = Math.max(...out.map(o => o.dist)) || 1;\n    for (const o of out) o.dist /= max;\n  }\n  return out;\n}\n// 波浪总错开上限：动画时长一半，且不超过 0.3 秒；相邻图标差约 20-30ms 量级\nfunction waveSpread(dur) { return Math.min(dur / 2, 0.3); }\n\nfunction homeLayers() {\n  const layers = [];\n  for (const name of TARGETS) for (const v of views(name)) { try { layers.push(v.layer()); } catch (e) {} }\n  return layers;\n}\n\n// 锁定期间预置：主屏幕层先透明，解锁瞬间不会先闪出清晰桌面\nfunction arm() {\n  if (armed || busy) return;\n  for (const l of homeLayers()) { try { l.setOpacity_(0); } catch (e) {} }\n  armed = true;\n}\nfunction disarm() {\n  if (!armed) return;\n  for (const l of homeLayers()) { try { l.setOpacity_(1); } catch (e) {} }\n  armed = false;\n}\n\nfunction play() {\n  if (busy) { disarm(); return; }\n  const dur = num('duration', 700) / 1000, radius = num('blur', 24), zoom = num('zoom', 12) / 100;\n  const layers = homeLayers();\n  // 波浪：图标逐个错开；整层只做模糊+淡入打底。找不到图标就整层全套动画。\n  const icons = pref('wave') !== false ? iconLayers() : [];\n  const spread = waveSpread(dur);\n  for (const layer of layers) {\n    try {\n      layer.setOpacity_(1);\n      if (!icons.length) {\n        anim(layer, 'transform.scale.x', 1 - zoom, 1, dur, 'duo.x');\n        anim(layer, 'transform.scale.y', 1 + zoom / 2, 1, dur, 'duo.y');\n      }\n      anim(layer, 'opacity', 0.3, 1, dur, 'duo.o');\n      const blur = cls('CAFilter').filterWithType_('gaussianBlur');\n      blur.setName_('duoBlur');\n      blur.setValue_forKey_(0, 'inputRadius');\n      layer.setFilters_([blur]);\n      anim(layer, 'filters.duoBlur.inputRadius', radius, 0, dur, 'duo.b');\n    } catch (e) { log('DUO layer: ' + e); }\n  }\n  for (const { layer, dist } of icons) {\n    try {\n      const delay = dist * spread; // 中心先展开，边缘后到\n      anim(layer, 'transform.scale.x', 1 - zoom, 1, dur, 'duo.wx', 'easeOut', delay);\n      anim(layer, 'transform.scale.y', 1 + zoom / 2, 1, dur, 'duo.wy', 'easeOut', delay);\n      anim(layer, 'opacity', 0.3, 1, dur, 'duo.wo', 'easeOut', delay);\n    } catch (e) { log('DUO wave layer: ' + e); }\n  }\n  armed = false;\n  log('DUO play, views: ' + layers.length + ', wave icons: ' + icons.length + (pref('wave') !== false && !icons.length ? ' (fallback whole-layer)' : ''));\n  if (!layers.length && !icons.length) return;\n  busy = true;\n  after(dur + spread + 0.1, () => {\n    for (const l of layers) { try { l.setFilters_([]); l.setOpacity_(1); } catch (e) { log('DUO clear: ' + e); } }\n    for (const { layer } of icons) {\n      try {\n        layer.removeAnimationForKey_('duo.wx'); layer.removeAnimationForKey_('duo.wy'); layer.removeAnimationForKey_('duo.wo');\n        layer.setOpacity_(1);\n      } catch (e) { log('DUO wave clear: ' + e); }\n    }\n    busy = false;\n  });\n}\n\n// --- Duo 锁屏动画：解锁展开的逆过程 ---\n// 抢在熄屏前播：hook 锁屏触发方法，先播收缩动画，延迟一小段再放行系统锁屏。\n// 延迟上限 0.45 秒，避免按了锁屏键半天不熄屏；时长设置更长时动画会被熄屏截断后半段。\nlet locking = false;\nfunction playLock() {\n  const dur = Math.min(num('duration', 700) / 1000, 0.45);\n  const radius = num('blur', 24), zoom = num('zoom', 12) / 100;\n  // 不在主屏幕（App 里锁屏）就不播、也不延迟熄屏\n  let onHome = false;\n  for (const name of TARGETS) for (const v of views(name)) { try { if (v.window() && !v.isHidden()) onHome = true; } catch (e) {} }\n  if (!onHome) return 0;\n  const layers = homeLayers();\n  // 波浪：图标逐个错开收缩（反向顺序：边缘先收、中心后收）；整层只做模糊+淡出打底\n  const icons = pref('wave') !== false ? iconLayers() : [];\n  const spread = waveSpread(dur);\n  for (const layer of layers) {\n    try {\n      if (!icons.length) {\n        anim(layer, 'transform.scale.x', 1, 1 - zoom, dur, 'duo.lx', 'easeIn');\n        anim(layer, 'transform.scale.y', 1, 1 + zoom / 2, dur, 'duo.ly', 'easeIn');\n      }\n      anim(layer, 'opacity', 1, 0.3, dur, 'duo.lo', 'easeIn');\n      const blur = cls('CAFilter').filterWithType_('gaussianBlur');\n      blur.setName_('duoBlur');\n      blur.setValue_forKey_(radius, 'inputRadius');\n      layer.setFilters_([blur]);\n      anim(layer, 'filters.duoBlur.inputRadius', 0, radius, dur, 'duo.lb', 'easeIn');\n    } catch (e) { log('DUO lock layer: ' + e); }\n  }\n  for (const { layer, dist } of icons) {\n    try {\n      const delay = (1 - dist) * spread; // 边缘先收，中心最后\n      anim(layer, 'transform.scale.x', 1, 1 - zoom, dur, 'duo.lwx', 'easeIn', delay);\n      anim(layer, 'transform.scale.y', 1, 1 + zoom / 2, dur, 'duo.lwy', 'easeIn', delay);\n      anim(layer, 'opacity', 1, 0.3, dur, 'duo.lwo', 'easeIn', delay);\n    } catch (e) { log('DUO lock wave layer: ' + e); }\n  }\n  log('DUO lock play, views: ' + layers.length + ', wave icons: ' + icons.length + (pref('wave') !== false && !icons.length ? ' (fallback whole-layer)' : ''));\n  // 图标动画清理交给解锁 play() 的 arm/disarm 周期；这里延迟清理避免残留偏移\n  if (icons.length) after(dur + spread + 0.2, () => {\n    for (const { layer } of icons) {\n      try {\n        layer.removeAnimationForKey_('duo.lwx'); layer.removeAnimationForKey_('duo.lwy'); layer.removeAnimationForKey_('duo.lwo');\n        layer.setOpacity_(1);\n      } catch (e) {}\n    }\n  });\n  return (layers.length || icons.length) ? dur : 0;\n}\n// 多入口触发：任一入口先到就播动画并延迟放行，其余入口在 locking 期间直接放行。\n// delay=true 的入口可以拦住系统动作等动画播完；delay=false 的只播动画不拦（动作已在进行）。\nlet lastLockPlay = 0;\nfunction lockTrigger(via, proceed, delay, skipAlready) {\n  log('DUO lock via ' + via);\n  const now = Date.now();\n  if (!on || locking || pref('lockAnim') === false || now - lastLockPlay < 1500) return proceed();\n  let already = false;\n  try { already = Boolean(cls('SBLockScreenManager').sharedInstance().isUILocked()); } catch (e) {}\n  log('DUO lock already=' + already);\n  if (already && !skipAlready) return proceed();\n  locking = true;\n  lastLockPlay = now;\n  const wait = playLock();\n  if (delay && wait > 0) after(wait, () => { locking = false; proceed(); });\n  else { after(0.6, () => { locking = false; }); proceed(); }\n}\nfunction tryLockHook(className, selector, make) {\n  try {\n    const c = cls(className);\n    if (c && c.instancesRespondToSelector_(selector)) {\n      hook(className, selector, make(className + ' ' + selector));\n      log('DUO lock hook installed: ' + className + ' ' + selector);\n    } else log('DUO lock hook missing: ' + className + ' ' + selector);\n  } catch (e) { log('DUO lock hook ' + className + ' ' + selector + ': ' + e); }\n}\n// 候选 1/2：锁屏管理器入口（zh3 只 hook 了第一个，真机没被调用）\nfor (const sel of ['lockUIFromSource:withOptions:', '_lockUIFromSource:withOptions:']) {\n  tryLockHook('SBLockScreenManager', sel, via => (self, orig, source, options) =>\n    lockTrigger(via, () => orig(source, options), true));\n}\n// 候选 3：背光将要切换（will = 熄屏前；生态里 slidetounlock 用的是 did 版，will 版同族）\ntryLockHook('SBLockScreenManager', 'backlightController:willTransitionToBacklightState:source:',\n  via => (self, orig, light, state, source) => {\n    log('DUO lock backlight will state=' + state + ' source=' + source);\n    // 真机日志证实：state=1 熄屏（source=9/38），state=3 亮屏（source=3）\n    if (Number(state) === 1) lockTrigger(via, () => orig(light, state, source), false, true);\n    else orig(light, state, source);\n  });\n// 候选 4：背光控制器直接设状态（拦住熄屏等动画）\nfor (const sel of ['setBacklightState:source:', '_setBacklightState:source:']) {\n  tryLockHook('SBBacklightController', sel, via => (self, orig, state, source) => {\n    log('DUO lock backlight set state=' + state + ' source=' + source);\n    if (Number(state) === 1) lockTrigger(via, () => orig(state, source), true, true);\n    else orig(state, source);\n  });\n}\n// 候选 5：锁屏界面将要出现（诊断用：出现说明已锁定，只记录不播）\ntryLockHook('CSLockScreenViewController', 'viewWillAppear:',\n  via => (self, orig, animated) => { log('DUO lock via ' + via + ' (diagnostic)'); orig(animated); });\n\nfunction poll() {\n  if (!on) return;\n  try {\n    const now = Boolean(cls('SBLockScreenManager').sharedInstance().isUILocked());\n    if (now) arm();\n    else if (locked === true) play();\n    locked = now;\n  } catch (e) { log('DUO lock: ' + e); on = false; disarm(); }\n}\n\nonPrefs(() => {\n  applySprings();\n  const t = Boolean(pref('test'));\n  if (t && !wasTest) after(4, play);\n  wasTest = t;\n});\nonSwitch(v => { on = Boolean(v); locked = null; applySprings(); if (!on) disarm(); });\nafter(1, () => { findSprings(); applySprings(); log('DUO loaded, springs: ' + (springs ? springs.length : 0)); });\nevery(0.15, poll);\n"
+}

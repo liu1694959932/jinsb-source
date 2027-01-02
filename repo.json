@@ -43,6 +43,67 @@
    "file": "packages/com.ting.snip-0.7.3.1.json",
    "sha256": "b70343afe9c7d42e50a70cf4eadb6d38a1059105d097080fad5f097e28b978bc",
    "icon": "com.ting.snip.png"
+  },
+  {
+   "id": "io.github.strezzy.bannerflux",
+   "name": "果冻通知 Jelly（汉化版）",
+   "version": "1.0.1.1",
+   "author": "Strezzy",
+   "description": "通知从灵动岛展开成染色液态玻璃。13 种动画可选，或用「随机」轮换。原作者 Strezzy，简体汉化：常熟阿诺。",
+   "section": "动画",
+   "file": "packages/io.github.strezzy.bannerflux-1.0.1.1.json",
+   "sha256": "be526e5fdc44b8d2b7e42d36206f2b5c2dc324c2a1be2f32435f15fc574832ca"
+  },
+  {
+   "id": "io.github.strezzy.dragcoefficient",
+   "name": "动画速度 Drag Coefficient（汉化版）",
+   "version": "0.1.0.1",
+   "author": "Strezzy",
+   "description": "用一个滑杆调整 App 打开和关闭动画时长。jinsb 2.4.0 实验版。基于 Kolbicz 的概念和 Fluidity 移植。原作者 Strezzy，简体汉化：常熟阿诺。",
+   "section": "动画",
+   "file": "packages/io.github.strezzy.dragcoefficient-0.1.0.1.json",
+   "sha256": "afb3032ee63e8d615ab7a2ef0683e8b1ae6efdaae8692192ff348138df441726"
+  },
+  {
+   "id": "io.github.strezzy.drift",
+   "name": "飘落粒子 Drift（汉化版）",
+   "version": "0.1.11.1",
+   "author": "Strezzy",
+   "description": "主屏幕季节粒子，可选在图标上收集积雪。实验版。原作者 Strezzy，简体汉化：常熟阿诺。",
+   "section": "动画",
+   "file": "packages/io.github.strezzy.drift-0.1.11.1.json",
+   "sha256": "7d4c9b7d32cf1f2ff716d2bdb627b05f28fdf2fe71f387878539f398117adc89"
+  },
+  {
+   "id": "io.github.strezzy.pulse",
+   "name": "角标脉冲 Pulse（汉化版）",
+   "version": "0.1.23.1",
+   "author": "Strezzy",
+   "description": "通知角标带 App 颜色光晕，可调橡胶、拉扯或卡通混乱弹跳。锁屏或在其他 App 时暂停（支持的设备）。原作者 Strezzy，简体汉化：常熟阿诺。",
+   "section": "动画",
+   "file": "packages/io.github.strezzy.pulse-0.1.23.1.json",
+   "sha256": "b70f5fc7e74b7eebcd8794581fbe0f4159ec90d9f8e939976b974fda76c677d4"
+  },
+  {
+   "id": "io.github.strezzy.slipstream",
+   "name": "灵动岛吞卡 Chomp（汉化版）",
+   "version": "1.1.0.1",
+   "author": "Strezzy",
+   "description": "把 App 卡片滑进贪吃的灵动岛。16 种效果可选，带同步震动。打开「贪吃模式」会有好奇眼睛、口水，把卡片拉走还会瞪你。灵感来自 Billie 的 Swallow。原作者 Strezzy，简体汉化：常熟阿诺。",
+   "section": "动画",
+   "file": "packages/io.github.strezzy.slipstream-1.1.0.1.json",
+   "sha256": "fed28f2d639024569d375fb24d35b07dfe364e4c9d3b46f4d7cca235c61893dc"
+  },
+  {
+   "id": "io.github.strezzy.voltcapsule",
+   "name": "电量胶囊 Volt Capsule（汉化版）",
+   "version": "0.1.13.1",
+   "author": "Strezzy",
+   "description": "电池、Wi-Fi 和蜂窝信号合一胶囊。选「水族箱」是玻璃质感，「卡通水族箱」是原版三种动画风格。可选体感水波。原作者 Strezzy，简体汉化：常熟阿诺。",
+   "section": "动画",
+   "only": "bar",
+   "file": "packages/io.github.strezzy.voltcapsule-0.1.13.1.json",
+   "sha256": "5ba945ef66ae046770ef7dda7be28cee860c917ab8107152dd794a95337f85d8"
   }
  ],
  "icon": "icon.png"

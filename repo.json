@@ -303,6 +303,16 @@
    "section": "锁屏",
    "file": "packages/com.johndie.faceskip-1.0.1.2.json",
    "sha256": "abbe1bf2a6fead4c490f76c64d42b18cefcde970ce8fa7b36c178dded0e1aece"
+  },
+  {
+   "id": "com.myname.duounfold",
+   "name": "Duo 展开效果（去系统动画版）",
+   "version": "1.0.0-zh2",
+   "author": "baban-bomzh · 007over汉化 · 常熟阿诺改",
+   "description": "解锁时播放类似 iPhone Duo 的展开动画，并去掉系统原生解锁动画，只显示 Duo 动画。原作者 baban-bomzh，007over 汉化，常熟阿诺改版。",
+   "section": "界面",
+   "file": "packages/com.myname.duounfold-1.0.0-zh2.json",
+   "sha256": "66097084ccca7691d8f643d72a92591481f13c62fd07d55a504fd5daa986bfad"
   }
  ],
  "icon": "icon.png"

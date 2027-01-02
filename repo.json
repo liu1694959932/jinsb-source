@@ -104,6 +104,16 @@
    "only": "bar",
    "file": "packages/io.github.strezzy.voltcapsule-0.1.13.1.json",
    "sha256": "5ba945ef66ae046770ef7dda7be28cee860c917ab8107152dd794a95337f85d8"
+  },
+  {
+   "id": "dev.licht.glassisland",
+   "name": "玻璃灵动岛 GlassIsland（汉化版）",
+   "version": "0.1.2.1",
+   "author": "Licht",
+   "description": "展开的灵动岛控件背景从黑色渐变为玻璃效果。iOS 27 实验版，紧凑状态的灵动岛保持黑色。原作者 Licht，简体汉化：常熟阿诺。",
+   "section": "灵动岛",
+   "file": "packages/dev.licht.glassisland-0.1.2.1.json",
+   "sha256": "b92147fbbfaa621a43bf8bff8b256c11e8287452521ede00a1c1a7c322f6e1ea"
   }
  ],
  "icon": "icon.png"

@@ -283,6 +283,16 @@
    "section": "动画",
    "file": "packages/com.romashkatea.fluidity-1.0.1.json",
    "sha256": "d0498dfa76330cd592ccd1df6e4ae4f10d322d3dd90a1988e78b976b4b61ebfb"
+  },
+  {
+   "id": "com.johndie.taptolock",
+   "name": "双击空白锁屏 Tap to Lock（汉化版）",
+   "version": "1.0.0.1",
+   "author": "Jond_ie",
+   "description": "双击主屏幕空白处锁定手机。原作者 Jond_ie，简体汉化：常熟阿诺。",
+   "section": "主屏幕",
+   "file": "packages/com.johndie.taptolock-1.0.0.1.json",
+   "sha256": "5cd0bfe80613db3b018d57a91b2defa728cf3f0f4d746099e6d77859372c3b45"
   }
  ],
  "icon": "icon.png"

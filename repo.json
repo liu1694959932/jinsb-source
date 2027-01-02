@@ -3,27 +3,6 @@
  "description": "常熟阿诺给 yu 写的小插件。",
  "packages": [
   {
-   "id": "com.yu.desktoppet",
-   "name": "桌面小宠物",
-   "version": "1.2",
-   "author": "常熟阿诺",
-   "description": "奶龙在主屏幕散步：会走、坐、跳、睡觉，只在主屏幕显示，切换 App 淡入淡出。",
-   "section": "Home Screen",
-   "file": "packages/com.yu.desktoppet-1.2.json",
-   "sha256": "9fcd8539875a0646c785bfb43baaa44fdae4801d58c6b101f5b7923d0ce104ee"
-  },
-  {
-   "id": "com.yu.memberquery",
-   "name": "会员查询自动回复",
-   "version": "0.1.2",
-   "author": "常熟阿诺",
-   "description": "指定聊天里发手机号，自动回复黑金/会籍卡/私教卡/签到/合同并同步人脸。移植自 ReproPerf。",
-   "section": "Apps",
-   "app": "com.tencent.xin",
-   "file": "packages/com.yu.memberquery-0.1.2.json",
-   "sha256": "580e9436d2271eac531873202cfb4d30e93bc056d50410dffb63a953e2492b71"
-  },
-  {
    "id": "com.yu.actionsilent",
    "name": "操作按钮静默版",
    "version": "1.0",

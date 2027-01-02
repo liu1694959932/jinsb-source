@@ -306,13 +306,13 @@
   },
   {
    "id": "com.myname.duounfold",
-   "name": "Duo 展开效果（去系统动画版）",
-   "version": "1.0.0-zh2",
+   "name": "Duo 展开效果（去系统动画+锁屏动画版）",
+   "version": "1.0.0-zh3",
    "author": "baban-bomzh · 007over汉化 · 常熟阿诺改",
-   "description": "解锁时播放类似 iPhone Duo 的展开动画，并去掉系统原生解锁动画，只显示 Duo 动画。原作者 baban-bomzh，007over 汉化，常熟阿诺改版。",
+   "description": "解锁时播放类似 iPhone Duo 的展开动画并去掉系统原生解锁动画；锁屏时播放反向收缩动画。原作者 baban-bomzh，007over 汉化，常熟阿诺改版。",
    "section": "界面",
-   "file": "packages/com.myname.duounfold-1.0.0-zh2.json",
-   "sha256": "66097084ccca7691d8f643d72a92591481f13c62fd07d55a504fd5daa986bfad"
+   "file": "packages/com.myname.duounfold-1.0.0-zh3.json",
+   "sha256": "5b100c48501478db9fd60d6ec7ba42b577ef23d249d8b774ec100a492f786b68"
   }
  ],
  "icon": "icon.png"

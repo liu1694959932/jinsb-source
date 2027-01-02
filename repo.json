@@ -297,12 +297,12 @@
   {
    "id": "com.johndie.faceskip",
    "name": "Face ID 自动解锁 FaceSkip（汉化版）",
-   "version": "1.0.1.1",
+   "version": "1.0.1.2",
    "author": "Jond_ie; slower-than-stock range by port",
-   "description": "Face ID 解锁后不用上滑，直接进主屏幕。原作者 Jond_ie，简体汉化：常熟阿诺。",
+   "description": "Face ID 解锁后不用上滑，直接进主屏幕。可设解锁延迟，等交互式壁纸动画播完再进。原作者 Jond_ie，简体汉化：常熟阿诺。",
    "section": "锁屏",
-   "file": "packages/com.johndie.faceskip-1.0.1.1.json",
-   "sha256": "5f586abccd45599cc32e2e2266bed92669512fe1ea6061f1b9e97f0967512f63"
+   "file": "packages/com.johndie.faceskip-1.0.1.2.json",
+   "sha256": "abbe1bf2a6fead4c490f76c64d42b18cefcde970ce8fa7b36c178dded0e1aece"
   }
  ],
  "icon": "icon.png"

@@ -1,0 +1,64 @@
+{
+ "id": "com.yu.actionsilent",
+ "name": "操作按钮静默版",
+ "version": "1.0",
+ "author": "常熟阿诺",
+ "description": "机身侧边操作按钮：按一下、按两下分别静默运行两个不同的快捷指令，不打开「快捷指令」App、不跳转。替代内置 RealActionButton。长按仍执行 iOS 设置里的功能。",
+ "section": "系统",
+ "prefs": [
+  {
+   "default": "快捷指令",
+   "key": "single",
+   "kind": "choice",
+   "options": [
+    "快捷指令",
+    "无动作"
+   ],
+   "title": "按一下"
+  },
+  {
+   "default": "瑶湖 1",
+   "key": "singleTarget",
+   "kind": "text",
+   "shortcutsFor": "single",
+   "title": "按一下运行的快捷指令"
+  },
+  {
+   "default": "快捷指令",
+   "key": "double",
+   "kind": "choice",
+   "options": [
+    "快捷指令",
+    "无动作"
+   ],
+   "title": "按两下"
+  },
+  {
+   "default": "瑶湖 2",
+   "key": "doubleTarget",
+   "kind": "text",
+   "shortcutsFor": "double",
+   "title": "按两下运行的快捷指令"
+  },
+  {
+   "default": 0.3,
+   "key": "wait",
+   "kind": "slider",
+   "max": 0.6,
+   "min": 0.2,
+   "step": 0.05,
+   "title": "等待第二下的时间（秒）"
+  },
+  {
+   "default": true,
+   "key": "haptics",
+   "kind": "switch",
+   "title": "震动反馈"
+  },
+  {
+   "kind": "note",
+   "title": "重要：先关掉内置的 RealActionButton 再开这个，两个同时开会重复运行、还会跳转。字段旁有列表按钮就从列表里选快捷指令；没有就填名称，要和「快捷指令」App 里看到的完全一致。运行是静默的，不跳 App；没反应看 jinsb 日志页 ActionSilent 开头的行。长按仍执行 iOS 设置里的功能。"
+  }
+ ],
+ "script": "// ActionSilent v1.0 - 操作按钮静默版：按一下 / 按两下分别静默运行不同快捷指令\n// 替代内置 RealActionButton（它运行快捷指令会跳到「快捷指令」App）。\n// 静默运行走 iOS 后台运行接口（WFWorkflowRunnerClient，presentationMode 1，\n// 与操作按钮触发快捷指令同一条路），不打开 App、不跳转。\n// 操作按钮接管写法参照 iOS 27 上已验证的 Triggr Lite：\n// iOS 始终收到按下和抬起；_inhibitActions 时它跳过结束两个 assertion，\n// 必须在这里结束，否则下一次按压 SpringBoard 会崩。\n// 长按不接管，仍执行 iOS 设置里的功能。\nconst VERSION = \"1.0\";\n\nconst has = (obj, sel) => !!obj && !!obj.call(\"respondsToSelector:\", sel);\nfunction send(obj, sel, ...args) {\n  if (!has(obj, sel)) { log(\"ActionSilent not available:\", sel); return null; }\n  return obj.call(sel, ...args);\n}\nconst make = name => cls(name).alloc();\nconst waitSecs = () => {\n  const w = Number(pref(\"wait\"));\n  return w >= 0.2 && w <= 0.6 ? w : 0.3;\n};\n\n// ---- 静默运行快捷指令 ----\nlet runs = {};                 // 每个快捷指令最近一次运行，防重复触发\nlet haptic = null;\nfunction buzz() {\n  if (pref(\"haptics\") === false) return;\n  try {\n    if (!haptic) haptic = make(\"UIImpactFeedbackGenerator\").call(\"initWithStyle:\", 1);\n    haptic.impactOccurred();\n  } catch (e) {}\n}\nfunction runShortcut(key, label) {\n  if (pref(key) !== \"快捷指令\") { log(\"ActionSilent\", label, \"无动作\"); return; }\n  const name = String(pref(key + \"Target\") || \"\").trim();\n  const id = String(pref(key + \"TargetID\") || \"\").trim();\n  if (!name && !id) {\n    log(\"ActionSilent\", label, \"还没填快捷指令，去插件设置里选一个\");\n    return;\n  }\n  try {\n    const which = id || name;\n    if (runs[which] && runs[which].isRunning()) {\n      log(\"ActionSilent\", label, \"上一次还没跑完，跳过\");\n      return;\n    }\n    const request = make(\"WFWorkflowRunRequest\")\n      .call(\"initWithInput:presentationMode:\", null, 1);\n    request.setRunSource_(\"action-button\");\n    const queue = cls(\"NSOperationQueue\").mainQueue().underlyingQueue();\n    const descriptor = id\n      ? make(\"WFWorkflowDatabaseRunDescriptor\").call(\"initWithIdentifier:\", id)\n      : make(\"WFWorkflowDatabaseRunDescriptor\").call(\"initWithName:\", name);\n    runs[which] = make(\"WFWorkflowRunnerClient\").call(\n      \"initWithDescriptor:runRequest:delegateQueue:\", descriptor, request, queue);\n    runs[which].start();\n    buzz();\n    log(\"ActionSilent\", label, \"已静默运行\", name || id);\n  } catch (e) {\n    log(\"ActionSilent\", label, \"运行失败\", String(e));\n  }\n}\n// 动作在 hook 返回后稍后运行，按压本身不等它\nfunction fire(key, label) {\n  after(0.02, () => runShortcut(key, label));\n}\n\n// ---- 操作按钮接管 ----\nconst actionKeys = [\"single\", \"double\"];\nconst btn = { held: false, presses: 0, goingDown: false };\nconst actionTaken = () => actionKeys.some(k => pref(k) === \"快捷指令\");\nfunction endAssertions(b) {\n  for (const key of [\"_systemActionPreviewingAssertion\",\n                     \"_systemActionPerformedInteractionAssertion\"]) {\n    const a = b.call(\"valueForKey:\", key);\n    if (a) { send(a, \"invalidate\"); b.call(\"setValue:forKey:\", null, key); }\n  }\n}\n\nlet listening = 0; const refused = [];\nfunction listen(name, sel, fn) {\n  if (hook(name, sel, fn)) listening++; else refused.push(name + \" \" + sel);\n}\n\nlisten(\"SBActionHardwareButton\", \"performActionsForButtonDown:\", (self, orig) => {\n  btn.held = false;\n  if (!actionTaken()) return orig();\n  if (!self.call(\"valueForKey:\", \"_buttonActiveAssertion\")) endAssertions(self);\n  btn.goingDown = true;\n  try { orig(); } finally { btn.goingDown = false; }\n  endAssertions(self);\n});\n// 按下时 iOS 会弹出操作预览和教练横幅，接管时都藏掉\nlisten(\"SBSystemActionPreviewCoordinator\", \"showPreviewForAction:withContext:\",\n  (self, orig) => btn.goingDown ? null : orig());\nlisten(\"SBSystemActionControl\", \"systemActionCoachingController:canPresentCoachingForAction:\",\n  (self, orig) => actionTaken() ? false : orig());\n// 长按仍执行 iOS 设置里的功能，只记下这次是长按，抬起时别误判成按一下\nlisten(\"SBActionHardwareButton\", \"performActionsForButtonLongPress:\", (self, orig) => {\n  btn.held = true;\n  orig();\n});\nlisten(\"SBActionHardwareButton\", \"performActionsForButtonUp:\", (self, orig) => {\n  const held = btn.held, twice = pref(\"double\") === \"快捷指令\";\n  btn.held = false;\n  if (!held && !twice && pref(\"single\") !== \"快捷指令\") return orig();\n  const was = !!Number(self.call(\"valueForKey:\", \"_inhibitActions\"));\n  self.call(\"setValue:forKey:\", true, \"_inhibitActions\");\n  try { orig(); } finally { self.call(\"setValue:forKey:\", was, \"_inhibitActions\"); }\n  endAssertions(self);\n  if (held) return;\n  if (!twice) return fire(\"single\", \"按一下\");\n  if (++btn.presses >= 2) { btn.presses = 0; return fire(\"double\", \"按两下\"); }\n  after(waitSecs(), () => {\n    if (btn.presses === 1) { btn.presses = 0; fire(\"single\", \"按一下\"); }\n  });\n});\n\nonSwitch(() => { btn.held = false; btn.presses = 0; runs = {}; });\nconst wf = [\"WFWorkflowRunRequest\", \"WFWorkflowDatabaseRunDescriptor\",\n            \"WFWorkflowRunnerClient\"].filter(n => !cls(n));\nlog(\"ActionSilent\", VERSION, \"ready:\", listening, \"hooks in place\" +\n  (refused.length ? \", refused: \" + refused.join(\", \") : \"\") +\n  (wf.length ? \", 缺少运行接口: \" + wf.join(\",\") : \", 静默运行接口就绪\"));\n"
+}

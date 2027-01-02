@@ -22,6 +22,16 @@
    "app": "com.tencent.xin",
    "file": "packages/com.yu.memberquery-0.1.2.json",
    "sha256": "580e9436d2271eac531873202cfb4d30e93bc056d50410dffb63a953e2492b71"
+  },
+  {
+   "id": "com.yu.sidebutton",
+   "name": "侧边功能按钮",
+   "version": "1.0",
+   "author": "常熟阿诺",
+   "description": "屏幕侧边一个悬浮按钮：单击、双击分别静默运行两个不同的快捷指令，不打开「快捷指令」App、不跳转。上下拖动可换位置。",
+   "section": "系统",
+   "file": "packages/com.yu.sidebutton-1.0.json",
+   "sha256": "aa3b5e6989f396116923d0bbbae5cc206c3c9cdb4cf908a52282e57e772606a7"
   }
  ],
  "icon": "icon.png"

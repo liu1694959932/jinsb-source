@@ -233,6 +233,56 @@
    "section": "系统",
    "file": "packages/com.jxyytf.zeppelin-1.2.1.json",
    "sha256": "a687c4bb8f0d4018d63ae94646ce5da863ee07f00a6c1fd5b64ef507afb7b748"
+  },
+  {
+   "id": "com.johndie.pulloverpro",
+   "name": "侧拉悬浮窗 PullOver Pro（汉化版）",
+   "version": "1.1.2.1",
+   "author": "c1d3r, Jond_ie",
+   "description": "把第二个 App 浮在正在用的 App 上方。按住把手从最近应用或收藏中选择。原作 c1d3r，简体汉化：常熟阿诺。",
+   "section": "系统",
+   "file": "packages/com.johndie.pulloverpro-1.1.2.1.json",
+   "sha256": "91d6db11db71d8f384557a8eb6a7fee7039671ebca4f97b4cfcd383c9cd658d1"
+  },
+  {
+   "id": "com.lober26.clockfix",
+   "name": "秒数时钟修复 2nd Clock Fix（汉化版）",
+   "version": "1.0.0.1",
+   "author": "Lober26",
+   "description": "给双行时钟 2nd 用的。切换 App 时保持时间和日期大小不变。打开 2nd，两个插件设成相同大小。原作者 Lober26，简体汉化：常熟阿诺。",
+   "section": "状态栏",
+   "file": "packages/com.lober26.clockfix-1.0.0.1.json",
+   "sha256": "43350addb2293b8d78d0cf4c9415d155788b2ba0e8f9b0d0d6d512af2018e349"
+  },
+  {
+   "id": "com.lober26.duobar.capsule",
+   "name": "灵动岛胶囊 DuoBar Capsule（汉化版）",
+   "version": "1.2.0.1",
+   "author": "Lober26",
+   "description": "右侧胶囊：电量、Wi-Fi 和四点信号。轮廓全填充，信号点处留缺口，低电量模式变黄，支持 5G 和第二张 SIM。灵感来自 DuoBar（34306）。Ring 和 Capsule 可同时开，只有一个样式生效。原作者 Lober26，简体汉化：常熟阿诺。",
+   "section": "状态栏",
+   "file": "packages/com.lober26.duobar.capsule-1.2.0.1.json",
+   "sha256": "04724816879689ecbdc1f1e9264638fb89d5a23724ffa29adaeab8860c0be257"
+  },
+  {
+   "id": "com.nightvibes33.notodayview",
+   "name": "隐藏今日视图 NoTodayView（汉化版）",
+   "version": "1.0.5.1",
+   "author": "ZYN",
+   "description": "彻底阻止从第 1 页滑入今日视图（包括快速连续滑动），不影响键盘和上滑回主屏。原作者 ZYN，简体汉化：常熟阿诺。",
+   "section": "主屏幕",
+   "file": "packages/com.nightvibes33.notodayview-1.0.5.1.json",
+   "sha256": "6da1f0bd9072fa1cf6160148ed6a1a52d538099ec914809b36e1dd6b741de844"
+  },
+  {
+   "id": "com.romashkatea.fluidity",
+   "name": "动画速度 Fluidity（汉化版）",
+   "version": "1.0.1",
+   "author": "Romashka",
+   "description": "SpringBoard App 打开和关闭动画速度，实时生效不用注销。原作者 Romashka，简体汉化：常熟阿诺。",
+   "section": "动画",
+   "file": "packages/com.romashkatea.fluidity-1.0.1.json",
+   "sha256": "d0498dfa76330cd592ccd1df6e4ae4f10d322d3dd90a1988e78b976b4b61ebfb"
   }
  ],
  "icon": "icon.png"
